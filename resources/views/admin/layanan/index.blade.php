@@ -1,119 +1,109 @@
 @extends('layouts.admin')
 
-@section('title', 'Katalog Layanan - FIXORA Admin')
-@section('header_title', 'Katalog & Daftar Jasa Layanan')
+@section('title', 'Manajemen Layanan - FIXORA')
+@section('header_title', 'Manajemen Layanan')
 
 @section('content')
-<div class="space-y-6">
-    
-    <!-- Top Filter & Add Button -->
-    <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <form action="{{ route('admin.layanan.index') }}" method="GET" class="flex flex-wrap items-center gap-3 flex-1">
-            <div class="relative flex-1 min-w-[200px]">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama jasa..."
-                    class="w-full pl-10 pr-3 py-2 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs">
-            </div>
+<div class="space-y-5">
 
-            <div class="w-48">
-                <select name="kategori_id" onchange="this.form.submit()" class="w-full py-2 px-3 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs">
-                    <option value="">Semua Kategori</option>
-                    @foreach($categories as $cat)
-                        <option value="{{ $cat->id }}" {{ request('kategori_id') == $cat->id ? 'selected' : '' }}>
-                            {{ $cat->nama_kategori }}
-                        </option>
-                    @endforeach
-                </select>
+    {{-- Filter --}}
+    <div class="apple-card p-5 flex flex-col sm:flex-row gap-3">
+        <form method="GET" action="{{ route('admin.layanan.index') }}" class="flex gap-3 flex-1 flex-wrap">
+            <div class="relative flex-1 min-w-[180px]">
+                <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#AEAEB2]"></i>
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama layanan..." class="apple-input pl-9">
             </div>
-
-            <button type="submit" class="px-4 py-2 bg-[#111B35] text-white rounded-xl text-xs font-bold">
-                Filter
+            <select name="kategori_id" class="apple-input w-full sm:w-48">
+                <option value="">Semua Kategori</option>
+                @foreach($categories as $k)
+                    <option value="{{ $k->id }}" {{ request('kategori_id')==$k->id?'selected':'' }}>{{ $k->nama_kategori }}</option>
+                @endforeach
+            </select>
+            <button type="submit" class="apple-btn apple-btn-secondary whitespace-nowrap">
+                <i data-lucide="filter" class="w-4 h-4"></i> Filter
             </button>
         </form>
-
-        <a href="{{ route('admin.layanan.create') }}" class="px-5 py-2.5 rounded-xl bg-[#4778D8] hover:bg-[#3560BC] text-white font-bold text-xs shadow-md transition-colors flex items-center gap-1.5 shrink-0">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Tambah Layanan Baru</span>
+        <a href="{{ route('admin.layanan.create') }}" class="apple-btn apple-btn-dark whitespace-nowrap">
+            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Layanan
         </a>
     </div>
 
-    <!-- Layanan Table -->
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+    {{-- Table --}}
+    <div class="apple-card overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
+            <table class="w-full apple-table">
                 <thead>
-                    <tr class="border-b border-slate-200 text-slate-400 uppercase font-semibold">
-                        <th class="pb-3 px-3">Nama Layanan</th>
-                        <th class="pb-3 px-3">Kategori</th>
-                        <th class="pb-3 px-3 text-center">Tipe Biaya</th>
-                        <th class="pb-3 px-3 text-right">Harga</th>
-                        <th class="pb-3 px-3 text-center">Durasi</th>
-                        <th class="pb-3 px-3 text-center">Status</th>
-                        <th class="pb-3 px-3 text-right">Aksi</th>
+                    <tr>
+                        <th class="text-left">Layanan</th>
+                        <th class="text-left">Kategori</th>
+                        <th class="text-left">Tipe Harga</th>
+                        <th class="text-right">Harga</th>
+                        <th class="text-center">Durasi</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @forelse($layananList as $item)
-                        <tr class="hover:bg-slate-50/50 transition-colors">
-                            <td class="py-4 px-3">
-                                <div class="font-bold text-slate-800 text-sm">{{ $item->nama_layanan }}</div>
-                                <div class="text-[11px] text-slate-400 line-clamp-1 max-w-sm">{{ $item->deskripsi }}</div>
-                            </td>
-                            <td class="py-4 px-3 font-semibold text-slate-600">
-                                {{ $item->kategori->nama_kategori }}
-                            </td>
-                            <td class="py-4 px-3 text-center">
-                                @if($item->tipe_harga === 'estimasi')
-                                    <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold border border-amber-200">
-                                        Estimasi
-                                    </span>
-                                @else
-                                    <span class="px-2.5 py-1 rounded-full bg-blue-50 text-[#4778D8] text-[10px] font-bold border border-blue-200">
-                                        Harga Tetap
-                                    </span>
-                                @endif
-                            </td>
-                            <td class="py-4 px-3 text-right font-black text-[#111B35] font-mono">
-                                Rp {{ number_format($item->harga, 0, ',', '.') }}
-                            </td>
-                            <td class="py-4 px-3 text-center text-slate-500">
-                                ~{{ $item->estimasi_durasi ?? 60 }} mnt
-                            </td>
-                            <td class="py-4 px-3 text-center">
-                                @if($item->status)
-                                    <span class="badge-status bg-emerald-50 text-emerald-700">Aktif</span>
-                                @else
-                                    <span class="badge-status bg-slate-100 text-slate-400">Nonaktif</span>
-                                @endif
-                            </td>
-                            <td class="py-4 px-3 text-right">
-                                <div class="flex items-center justify-end gap-1.5">
-                                    <a href="{{ route('admin.layanan.edit', $item->id) }}" class="p-1.5 rounded-lg bg-slate-100 hover:bg-[#4778D8] hover:text-white text-slate-600 transition-colors" title="Edit Layanan">
-                                        <i data-lucide="edit-3" class="w-4 h-4"></i>
-                                    </a>
-                                    <form action="{{ route('admin.layanan.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus layanan ini?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-600 transition-colors" title="Hapus Layanan">
-                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                        </button>
-                                    </form>
+                <tbody>
+                    @forelse($layananList as $l)
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <img src="{{ $l->foto_url }}" alt="{{ $l->nama_layanan }}" class="w-10 h-10 rounded-xl object-cover border border-black/8 flex-shrink-0">
+                                <div>
+                                    <div class="font-semibold text-xs text-[#1D1D1F]">{{ $l->nama_layanan }}</div>
+                                    <div class="text-[11px] text-[#8E8E93] truncate max-w-[200px]">{{ $l->deskripsi }}</div>
                                 </div>
-                            </td>
-                        </tr>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge badge-blue">{{ $l->kategori?->nama_kategori ?? '—' }}</span>
+                        </td>
+                        <td>
+                            @if($l->tipe_harga === 'tetap' || $l->tipe_harga === 'fixed')
+                                <span class="badge badge-green">Harga Tetap</span>
+                            @else
+                                <span class="badge badge-amber">Estimasi</span>
+                            @endif
+                        </td>
+                        <td class="text-right font-semibold text-xs text-[#1D1D1F] whitespace-nowrap">
+                            Rp {{ number_format($l->harga,0,',','.') }}
+                        </td>
+                        <td class="text-center text-xs text-[#3A3A3C]">
+                            {{ $l->estimasi_durasi ? $l->estimasi_durasi.' mnt' : '—' }}
+                        </td>
+                        <td class="text-center">
+                            @if($l->status)
+                                <span class="badge badge-green">Aktif</span>
+                            @else
+                                <span class="badge badge-gray">Nonaktif</span>
+                            @endif
+                        </td>
+                        <td class="text-center">
+                            <div class="flex items-center gap-1.5 justify-center">
+                                <a href="{{ route('admin.layanan.edit', $l->id) }}" class="apple-btn apple-btn-secondary text-xs py-1 px-3">Edit</a>
+                                <form method="POST" action="{{ route('admin.layanan.destroy', $l->id) }}" onsubmit="return confirm('Hapus layanan ini?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="apple-btn text-xs py-1 px-3 text-[#B91C1C] bg-[#FEF2F2] hover:bg-[#FEE2E2]">Hapus</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
                     @empty
-                        <tr>
-                            <td colspan="7" class="text-center py-10 text-slate-400">Belum ada layanan yang sesuai.</td>
-                        </tr>
+                    <tr>
+                        <td colspan="7" class="text-center py-16 text-[#8E8E93] text-sm">
+                            <i data-lucide="wrench" class="w-10 h-10 mx-auto mb-3 text-[#D1D1D6]"></i>
+                            Belum ada layanan terdaftar.
+                        </td>
+                    </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-
-        <div class="pt-6">
+        @if($layananList->hasPages())
+        <div class="p-4 border-t border-black/5">
             {{ $layananList->links() }}
         </div>
+        @endif
     </div>
-
 </div>
 @endsection

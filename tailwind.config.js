@@ -12,34 +12,28 @@ export default {
     theme: {
         extend: {
             colors: {
-                navy: {
-                    DEFAULT: '#111B35',
-                    light: '#1B2A52',
-                    dark: '#0A1021',
-                },
-                brandBlue: {
-                    DEFAULT: '#4778D8',
-                    light: '#6590E8',
-                    dark: '#3560BC',
-                },
-                tealBrand: {
-                    DEFAULT: '#20B8A6',
-                    light: '#3FD3C2',
-                    dark: '#169989',
-                },
-                surface: {
-                    DEFAULT: '#F3F6FC',
+                apple: {
+                    bg: '#F5F5F7',
                     card: '#FFFFFF',
-                    subtle: '#EDF2FA',
-                }
+                    ink: '#1D1D1F',
+                    muted: '#6E6E73',
+                    subtle: '#86868B',
+                    blue: '#0071E3',
+                    blueHover: '#0077ED',
+                    green: '#248A3D',
+                    orange: '#C93400',
+                    red: '#D70015',
+                    border: '#D2D2D7',
+                },
             },
             fontFamily: {
-                sans: ['Inter', 'Poppins', ...defaultTheme.fontFamily.sans],
+                sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Inter', ...defaultTheme.fontFamily.sans],
+                display: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', ...defaultTheme.fontFamily.sans],
             },
             boxShadow: {
-                'soft': '0 10px 30px -5px rgba(17, 27, 53, 0.06)',
-                'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.08)',
-                'glow': '0 0 20px rgba(32, 184, 166, 0.35)',
+                'apple': '0 2px 12px rgba(0, 0, 0, 0.04)',
+                'apple-md': '0 8px 24px rgba(0, 0, 0, 0.06)',
+                'apple-lg': '0 18px 40px rgba(0, 0, 0, 0.08)',
             }
         },
     },

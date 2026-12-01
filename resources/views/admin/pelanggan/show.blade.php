@@ -8,7 +8,7 @@
 
     <!-- Top Action / Back Button -->
     <div class="flex items-center justify-between">
-        <a href="{{ route('admin.pelanggan.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#4778D8] transition-colors">
+        <a href="{{ route('admin.pelanggan.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0071E3] transition-colors">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
             <span>Kembali ke Daftar Pelanggan</span>
         </a>
@@ -18,13 +18,13 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         <!-- Left: Profile Summary Card -->
-        <div class="glass-card rounded-3xl p-6 border border-white shadow-sm space-y-4">
+        <div class="apple-card rounded-3xl p-6 border border-white shadow-sm space-y-4">
             <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-3xl bg-gradient-to-tr from-[#111B35] to-[#4778D8] text-white flex items-center justify-center font-black text-2xl shadow-md">
+                <div class="w-16 h-16 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center font-black text-2xl">
                     {{ substr($customer->name, 0, 1) }}
                 </div>
                 <div>
-                    <h3 class="font-extrabold text-lg text-[#111B35]">{{ $customer->name }}</h3>
+                    <h3 class="font-extrabold text-lg text-[#1D1D1F]">{{ $customer->name }}</h3>
                     <span class="text-xs text-slate-400 block font-mono">ID Customer: #CUS-{{ str_pad($customer->id, 4, '0', STR_PAD_LEFT) }}</span>
                     <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">
                         Akun Aktif
@@ -39,7 +39,7 @@
                 </div>
                 <div>
                     <span class="text-slate-400 block text-[10px] uppercase font-bold">Nomor Telepon:</span>
-                    <span class="font-mono font-bold text-[#4778D8]">{{ $customer->phone ?? '-' }}</span>
+                    <span class="font-mono font-bold text-[#0071E3]">{{ $customer->phone ?? '-' }}</span>
                 </div>
                 <div>
                     <span class="text-slate-400 block text-[10px] uppercase font-bold">Bergabung Pada:</span>
@@ -48,7 +48,7 @@
             </div>
 
             <!-- Total Spending Highlight -->
-            <div class="p-4 rounded-2xl bg-gradient-to-br from-[#111B35] to-[#1A2E5A] text-white">
+            <div class="p-4 rounded-2xl bg-[#1D1D1F] text-white">
                 <span class="text-[10px] uppercase tracking-wider text-slate-300 block font-bold">Total Nilai Transaksi Lunas:</span>
                 <span class="text-2xl font-black text-[#20B8A6] block mt-1">
                     Rp {{ number_format($totalSpent, 0, ',', '.') }}
@@ -61,8 +61,8 @@
         <div class="lg:col-span-2 space-y-6">
             
             <!-- Address Book Card -->
-            <div class="glass-card rounded-3xl p-6 border border-white shadow-sm">
-                <h4 class="font-bold text-sm text-[#111B35] flex items-center gap-2 mb-4">
+            <div class="apple-card rounded-3xl p-6 border border-white shadow-sm">
+                <h4 class="font-bold text-sm text-[#1D1D1F] flex items-center gap-2 mb-4">
                     <i data-lucide="map-pin" class="w-4 h-4 text-rose-500"></i>
                     Buku Alamat Tersimpan ({{ $customer->addresses->count() }})
                 </h4>
@@ -71,9 +71,9 @@
                     @forelse($customer->addresses as $addr)
                         <div class="p-4 rounded-2xl bg-white/70 border border-slate-200/80 text-xs space-y-1 relative">
                             <div class="flex items-center justify-between">
-                                <span class="font-bold text-[#111B35]">{{ $addr->label ?? 'Alamat Rumah' }}</span>
+                                <span class="font-bold text-[#1D1D1F]">{{ $addr->label ?? 'Alamat Rumah' }}</span>
                                 @if($addr->is_default)
-                                    <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#4778D8] text-[9px] font-bold">Utama</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#0071E3] text-[9px] font-bold">Utama</span>
                                 @endif
                             </div>
                             <p class="font-semibold text-slate-700">{{ $addr->recipient_name }} ({{ $addr->phone }})</p>
@@ -88,9 +88,9 @@
             </div>
 
             <!-- Recent Bookings Table -->
-            <div class="glass-card rounded-3xl p-6 border border-white shadow-sm">
-                <h4 class="font-bold text-sm text-[#111B35] flex items-center gap-2 mb-4">
-                    <i data-lucide="calendar" class="w-4 h-4 text-[#4778D8]"></i>
+            <div class="apple-card rounded-3xl p-6 border border-white shadow-sm">
+                <h4 class="font-bold text-sm text-[#1D1D1F] flex items-center gap-2 mb-4">
+                    <i data-lucide="calendar" class="w-4 h-4 text-[#0071E3]"></i>
                     Riwayat Pemesanan ({{ $customer->bookings->count() }})
                 </h4>
 
@@ -109,7 +109,7 @@
                         <tbody class="divide-y divide-slate-100">
                             @forelse($customer->bookings as $b)
                                 <tr class="hover:bg-slate-50/50 transition-colors">
-                                    <td class="py-3 px-3 font-mono font-bold text-[#4778D8]">
+                                    <td class="py-3 px-3 font-mono font-bold text-[#0071E3]">
                                         <a href="{{ route('admin.booking.show', $b->id) }}" class="hover:underline">
                                             {{ $b->kode_booking }}
                                         </a>
@@ -123,7 +123,7 @@
                                     <td class="py-3 px-3 text-slate-600">
                                         {{ $b->penugasan?->petugas?->user?->name ?? '-' }}
                                     </td>
-                                    <td class="py-3 px-3 text-right font-black text-[#111B35] font-mono">
+                                    <td class="py-3 px-3 text-right font-black text-[#1D1D1F] font-mono">
                                         Rp {{ number_format($b->total_harga, 0, ',', '.') }}
                                     </td>
                                     <td class="py-3 px-3 text-center">

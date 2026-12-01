@@ -8,14 +8,14 @@
     
     <!-- Top Action Bar -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <a href="{{ route('admin.booking.index') }}" class="text-xs font-bold text-slate-500 hover:text-[#4778D8] flex items-center gap-1.5">
+        <a href="{{ route('admin.booking.index') }}" class="text-xs font-bold text-slate-500 hover:text-[#0071E3] flex items-center gap-1.5">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
             <span>Kembali ke Daftar Pesanan</span>
         </a>
 
         <div class="flex items-center gap-3">
             <a href="{{ route('admin.booking.invoice', $booking->id) }}" target="_blank" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold text-xs flex items-center gap-1.5 shadow-sm">
-                <i data-lucide="printer" class="w-4 h-4 text-[#4778D8]"></i>
+                <i data-lucide="printer" class="w-4 h-4 text-[#0071E3]"></i>
                 <span>Cetak Invoice</span>
             </a>
         </div>
@@ -25,7 +25,7 @@
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
             <div class="flex items-center gap-3 mb-1">
-                <h1 class="text-2xl font-black font-mono text-[#111B35]">{{ $booking->kode_booking }}</h1>
+                <h1 class="text-2xl font-black font-mono text-[#1D1D1F]">{{ $booking->kode_booking }}</h1>
                 <span class="text-xs text-slate-400">ID: #{{ $booking->id }}</span>
             </div>
             <p class="text-xs text-slate-500">
@@ -36,7 +36,7 @@
         <div class="flex items-center gap-4">
             <div class="text-right">
                 <span class="text-[11px] text-slate-400 block">Total Nilai Pesanan:</span>
-                <span class="text-2xl font-black text-[#111B35]">Rp {{ number_format($booking->total_harga, 0, ',', '.') }}</span>
+                <span class="text-2xl font-black text-[#1D1D1F]">Rp {{ number_format($booking->total_harga, 0, ',', '.') }}</span>
             </div>
             <div>
                 @if($booking->status === 'completed')
@@ -65,7 +65,7 @@
             
             <!-- Rincian Item Layanan -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-                <h3 class="font-bold text-base text-[#111B35] mb-4">Layanan yang Dipesan</h3>
+                <h3 class="font-bold text-base text-[#1D1D1F] mb-4">Layanan yang Dipesan</h3>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
@@ -91,14 +91,14 @@
                                         @if($d->tipe_harga === 'estimasi')
                                             <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold">Estimasi</span>
                                         @else
-                                            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#4778D8] text-[10px] font-bold">Tetap</span>
+                                            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#0071E3] text-[10px] font-bold">Tetap</span>
                                         @endif
                                     </td>
                                     <td class="py-3 text-center font-bold">{{ $d->jumlah }}</td>
                                     <td class="py-3 text-right text-slate-600 font-mono">
                                         Rp {{ number_format($d->harga_satuan, 0, ',', '.') }}
                                     </td>
-                                    <td class="py-3 text-right font-black text-[#111B35]">
+                                    <td class="py-3 text-right font-black text-[#1D1D1F]">
                                         @if($d->tipe_harga === 'estimasi' && !$d->harga_penawaran)
                                             <span class="text-amber-600 font-semibold italic">Belum Ditetapkan</span>
                                         @else
@@ -111,7 +111,7 @@
                         <tfoot>
                             <tr class="border-t border-slate-200 font-bold text-sm">
                                 <td colspan="4" class="pt-4 text-right text-slate-600">Total Harga Pesanan:</td>
-                                <td class="pt-4 text-right text-base font-black text-[#111B35]">
+                                <td class="pt-4 text-right text-base font-black text-[#1D1D1F]">
                                     Rp {{ number_format($booking->total_harga, 0, ',', '.') }}
                                 </td>
                             </tr>
@@ -149,12 +149,12 @@
                                 <div class="sm:col-span-4">
                                     <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Tawaran Harga (Rp):</label>
                                     <input type="number" step="1000" name="quotes[{{ $estItem->id }}][harga_penawaran]" value="{{ $estItem->harga_penawaran ?? $estItem->harga_satuan }}" required
-                                        class="w-full py-2 px-3 text-xs bg-[#F3F6FC] border border-slate-200 rounded-xl font-bold text-[#111B35]">
+                                        class="w-full py-2 px-3 text-xs bg-[#F5F5F7] border border-slate-200 rounded-xl font-bold text-[#1D1D1F]">
                                 </div>
                                 <div class="sm:col-span-3">
                                     <label class="block text-[10px] font-bold text-slate-500 uppercase mb-0.5">Catatan Penawaran:</label>
                                     <input type="text" name="quotes[{{ $estItem->id }}][catatan]" value="{{ $estItem->catatan }}" placeholder="Alasan biaya"
-                                        class="w-full py-2 px-3 text-xs bg-[#F3F6FC] border border-slate-200 rounded-xl">
+                                        class="w-full py-2 px-3 text-xs bg-[#F5F5F7] border border-slate-200 rounded-xl">
                                 </div>
                             </div>
                         @endforeach
@@ -172,7 +172,7 @@
             <!-- Verifikasi Pembayaran -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-bold text-base text-[#111B35]">Verifikasi Pembayaran</h3>
+                    <h3 class="font-bold text-base text-[#1D1D1F]">Verifikasi Pembayaran</h3>
                     @if($booking->pembayaran)
                         <span class="badge-status text-xs font-bold {{ $booking->pembayaran->status_pembayaran === 'lunas' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">
                             {{ strtoupper(str_replace('_', ' ', $booking->pembayaran->status_pembayaran)) }}
@@ -183,11 +183,11 @@
                 </div>
 
                 @if($booking->pembayaran)
-                    <div class="bg-[#F3F6FC] p-5 rounded-2xl border border-slate-200/60 mb-6 text-xs space-y-2">
+                    <div class="bg-[#F5F5F7] p-5 rounded-2xl border border-slate-200/60 mb-6 text-xs space-y-2">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                             <div>
                                 <span class="text-slate-400 block text-[10px]">Kode Pembayaran:</span>
-                                <span class="font-mono font-bold text-[#111B35]">{{ $booking->pembayaran->kode_pembayaran }}</span>
+                                <span class="font-mono font-bold text-[#1D1D1F]">{{ $booking->pembayaran->kode_pembayaran }}</span>
                             </div>
                             <div>
                                 <span class="text-slate-400 block text-[10px]">Metode:</span>
@@ -199,7 +199,7 @@
                             </div>
                             <div>
                                 <span class="text-slate-400 block text-[10px]">Jumlah Bayar:</span>
-                                <span class="font-black text-sm text-[#111B35]">Rp {{ number_format($booking->pembayaran->jumlah_bayar, 0, ',', '.') }}</span>
+                                <span class="font-black text-sm text-[#1D1D1F]">Rp {{ number_format($booking->pembayaran->jumlah_bayar, 0, ',', '.') }}</span>
                             </div>
                         </div>
 
@@ -207,9 +207,9 @@
                         @if($booking->pembayaran->bukti_transfer)
                             <div class="pt-3 border-t border-slate-200">
                                 <span class="text-slate-500 font-bold block mb-2">Lampiran Bukti Transfer:</span>
-                                <a href="{{ asset('storage/' . $booking->pembayaran->bukti_transfer) }}" target="_blank" class="inline-block p-2 rounded-xl bg-white border border-slate-200 hover:border-[#4778D8] transition-colors">
+                                <a href="{{ asset('storage/' . $booking->pembayaran->bukti_transfer) }}" target="_blank" class="inline-block p-2 rounded-xl bg-white border border-slate-200 hover:border-[#0071E3] transition-colors">
                                     <img src="{{ asset('storage/' . $booking->pembayaran->bukti_transfer) }}" alt="Bukti Transfer" class="max-h-48 rounded-lg object-contain">
-                                    <span class="block text-[10px] text-center text-[#4778D8] font-bold mt-1">Klik untuk memperbesar</span>
+                                    <span class="block text-[10px] text-center text-[#0071E3] font-bold mt-1">Klik untuk memperbesar</span>
                                 </a>
                             </div>
                         @endif
@@ -219,7 +219,7 @@
                     @if($booking->pembayaran->status_pembayaran === 'menunggu_verifikasi' || $booking->pembayaran->status_pembayaran === 'menunggu_pembayaran')
                         <form action="{{ route('admin.booking.verify_payment', $booking->id) }}" method="POST" class="flex flex-wrap items-center gap-3">
                             @csrf
-                            <input type="text" name="catatan" placeholder="Catatan verifikasi (opsional)" class="flex-1 min-w-[200px] py-2 px-3 text-xs bg-[#F3F6FC] border border-slate-200 rounded-xl">
+                            <input type="text" name="catatan" placeholder="Catatan verifikasi (opsional)" class="flex-1 min-w-[200px] py-2 px-3 text-xs bg-[#F5F5F7] border border-slate-200 rounded-xl">
                             
                             <button type="submit" name="action" value="terima" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-colors flex items-center gap-1.5">
                                 <i data-lucide="check" class="w-4 h-4"></i>
@@ -238,12 +238,12 @@
 
             <!-- Audit Trail / Log Status -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-                <h3 class="font-bold text-base text-[#111B35] mb-4">Riwayat Perubahan Status</h3>
+                <h3 class="font-bold text-base text-[#1D1D1F] mb-4">Riwayat Perubahan Status</h3>
                 <div class="space-y-3">
                     @foreach($booking->statusLogs as $log)
-                        <div class="p-3.5 rounded-2xl bg-[#F3F6FC] text-xs flex items-start justify-between gap-4">
+                        <div class="p-3.5 rounded-2xl bg-[#F5F5F7] text-xs flex items-start justify-between gap-4">
                             <div>
-                                <span class="font-bold text-[#111B35] uppercase text-[10px] tracking-wider">{{ $log->status_terbaru }}</span>
+                                <span class="font-bold text-[#1D1D1F] uppercase text-[10px] tracking-wider">{{ $log->status_terbaru }}</span>
                                 <p class="text-slate-600 mt-0.5">{{ $log->keterangan }}</p>
                                 <span class="text-[10px] text-slate-400 mt-1 block">Oleh: {{ $log->user->name ?? 'Sistem' }}</span>
                             </div>
@@ -260,14 +260,14 @@
             
             <!-- Penugasan Teknisi Card -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-                <h3 class="font-bold text-base text-[#111B35] pb-3 border-b border-slate-100 mb-4">
+                <h3 class="font-bold text-base text-[#1D1D1F] pb-3 border-b border-slate-100 mb-4">
                     Penugasan Teknisi
                 </h3>
 
                 @if($booking->penugasan && $booking->penugasan->petugas)
                     <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 mb-4 text-xs">
                         <span class="text-[10px] text-teal-700 uppercase font-bold block mb-1">Teknisi Saat Ini:</span>
-                        <div class="font-bold text-sm text-[#111B35]">{{ $booking->penugasan->petugas->user->name }}</div>
+                        <div class="font-bold text-sm text-[#1D1D1F]">{{ $booking->penugasan->petugas->user->name }}</div>
                         <div class="text-slate-600 mt-0.5">{{ $booking->penugasan->petugas->keahlian }}</div>
                         <div class="text-teal-700 font-semibold mt-1">Status Tugas: {{ strtoupper($booking->penugasan->status_tugas) }}</div>
                     </div>
@@ -278,7 +278,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Petugas / Teknisi:</label>
-                        <select name="petugas_id" required class="w-full py-2.5 px-3 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#4778D8]">
+                        <select name="petugas_id" required class="w-full py-2.5 px-3 bg-[#F5F5F7] border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#0071E3]">
                             <option value="">-- Pilih Teknisi Tersedia --</option>
                             @foreach($availablePetugas as $p)
                                 <option value="{{ $p->id }}" {{ ($booking->penugasan?->petugas_id === $p->id) ? 'selected' : '' }}>
@@ -290,10 +290,10 @@
 
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Instruksi untuk Teknisi:</label>
-                        <textarea name="catatan_admin" rows="2" class="w-full py-2 px-3 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs" placeholder="Misal: Harap bawa peralatan las & tangga 3m">{{ $booking->penugasan?->catatan_admin }}</textarea>
+                        <textarea name="catatan_admin" rows="2" class="w-full py-2 px-3 bg-[#F5F5F7] border border-slate-200 rounded-xl text-xs" placeholder="Misal: Harap bawa peralatan las & tangga 3m">{{ $booking->penugasan?->catatan_admin }}</textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#4778D8] hover:bg-[#3560BC] text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center gap-1.5">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0071E3] hover:bg-[#3560BC] text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center gap-1.5">
                         <i data-lucide="user-check" class="w-4 h-4"></i>
                         <span>Tugaskan Teknisi Ini</span>
                     </button>
@@ -302,13 +302,13 @@
 
             <!-- Informasi Lokasi & Kontak -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm text-xs space-y-3">
-                <h3 class="font-bold text-base text-[#111B35] pb-3 border-b border-slate-100">
+                <h3 class="font-bold text-base text-[#1D1D1F] pb-3 border-b border-slate-100">
                     Jadwal & Lokasi Pelanggan
                 </h3>
 
                 <div>
                     <span class="text-slate-400 block text-[10px]">Waktu Servis:</span>
-                    <span class="font-bold text-[#111B35] block">
+                    <span class="font-bold text-[#1D1D1F] block">
                         {{ \Carbon\Carbon::parse($booking->tanggal_booking)->translatedFormat('l, d F Y') }}
                     </span>
                     <span class="text-slate-600 font-semibold">Pukul {{ substr($booking->jam_booking, 0, 5) }} WIB</span>
@@ -337,7 +337,7 @@
 
             <!-- Manual Status Override -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm text-xs">
-                <h3 class="font-bold text-base text-[#111B35] pb-3 border-b border-slate-100 mb-3">
+                <h3 class="font-bold text-base text-[#1D1D1F] pb-3 border-b border-slate-100 mb-3">
                     Ubah Status Manual
                 </h3>
 
@@ -345,7 +345,7 @@
                     @csrf
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Status Baru:</label>
-                        <select name="status" class="w-full py-2 px-3 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs">
+                        <select name="status" class="w-full py-2 px-3 bg-[#F5F5F7] border border-slate-200 rounded-xl text-xs">
                             <option value="pending" {{ $booking->status === 'pending' ? 'selected' : '' }}>Pending</option>
                             <option value="waiting_quote_approval" {{ $booking->status === 'waiting_quote_approval' ? 'selected' : '' }}>Waiting Quote Approval</option>
                             <option value="confirmed" {{ $booking->status === 'confirmed' ? 'selected' : '' }}>Confirmed</option>
@@ -358,10 +358,10 @@
                     </div>
 
                     <div>
-                        <input type="text" name="keterangan" placeholder="Keterangan perubahan" class="w-full py-2 px-3 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs">
+                        <input type="text" name="keterangan" placeholder="Keterangan perubahan" class="w-full py-2 px-3 bg-[#F5F5F7] border border-slate-200 rounded-xl text-xs">
                     </div>
 
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#111B35] text-white font-bold text-xs hover:bg-slate-800 transition-colors">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1D1D1F] text-white font-bold text-xs hover:bg-slate-800 transition-colors">
                         Simpan Status
                     </button>
                 </form>

@@ -1,215 +1,132 @@
 @extends('layouts.main')
 
-@section('title', 'Dashboard Pelanggan - FIXORA')
+@section('title', 'Dashboard - FIXORA')
 
 @section('content')
-<div class="py-10 bg-[#F3F6FC]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Welcome Banner -->
-        <div class="glass-card rounded-3xl p-8 mb-8 border border-white flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-5">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#111B35] to-[#4778D8] text-white flex items-center justify-center font-bold text-2xl shadow-md">
+<div class="bg-[#F5F5F7] min-h-screen py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+
+        {{-- Welcome --}}
+        <div class="bg-white rounded-2xl p-6 border border-black/7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#1D1D1F] text-white font-black text-xl flex items-center justify-center flex-shrink-0">
                     {{ substr($user->name, 0, 1) }}
                 </div>
                 <div>
-                    <span class="text-xs font-bold text-[#20B8A6] uppercase tracking-wider">Customer Portal</span>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111B35]">
-                        Halo, {{ $user->name }}!
-                    </h1>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Kelola pesanan jasa rumah Anda dengan mudah di FIXORA.</p>
+                    <div class="text-xs font-semibold text-[#8E8E93] mb-0.5">Selamat datang kembali</div>
+                    <h1 class="text-xl font-black text-[#1D1D1F]">{{ $user->name }}</h1>
+                    <p class="text-xs text-[#8E8E93]">{{ $user->email }}</p>
                 </div>
             </div>
+            <a href="{{ route('customer.booking.create') }}" style="background:#1D1D1F;color:#fff;padding:12px 24px;border-radius:999px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;">
+                <i data-lucide="plus" style="width:16px;height:16px;"></i>
+                Pesan Layanan
+            </a>
+        </div>
 
-            <div class="flex items-center gap-3 w-full md:w-auto">
-                <a href="{{ route('customer.booking.create') }}" class="w-full md:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#4778D8] to-[#20B8A6] hover:opacity-95 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
-                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                    <span>Pesan Layanan Baru</span>
-                </a>
+        {{-- Stats --}}
+        <div class="grid grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 text-center border border-black/7">
+                <div class="text-2xl font-black text-[#1D1D1F]">{{ $activeBookings->count() }}</div>
+                <div class="text-xs text-[#8E8E93] mt-1">Pesanan Aktif</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 text-center border border-black/7">
+                <div class="text-2xl font-black text-[#15803D]">{{ $completedCount }}</div>
+                <div class="text-xs text-[#8E8E93] mt-1">Selesai</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 text-center border border-black/7">
+                <div class="text-2xl font-black text-[#1D1D1F]">{{ $savedAddresses->count() }}</div>
+                <div class="text-xs text-[#8E8E93] mt-1">Alamat Tersimpan</div>
             </div>
         </div>
 
-        <!-- Quick Summary Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
-            <div class="glass-card rounded-3xl p-6 border border-white">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold text-slate-400 uppercase">Pesanan Aktif</span>
-                    <span class="w-8 h-8 rounded-xl bg-blue-50 text-[#4778D8] flex items-center justify-center">
-                        <i data-lucide="clock" class="w-4 h-4"></i>
-                    </span>
-                </div>
-                <div class="text-3xl font-black text-[#111B35]">{{ $activeBookings->count() }}</div>
-                <span class="text-[11px] text-slate-400">Sedang diproses / dijadwalkan</span>
-            </div>
-
-            <div class="glass-card rounded-3xl p-6 border border-white">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold text-slate-400 uppercase">Pesanan Selesai</span>
-                    <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                        <i data-lucide="check-circle" class="w-4 h-4"></i>
-                    </span>
-                </div>
-                <div class="text-3xl font-black text-[#111B35]">{{ $completedCount }}</div>
-                <span class="text-[11px] text-slate-400">Pekerjaan tuntas</span>
-            </div>
-
-            <div class="glass-card rounded-3xl p-6 border border-white">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold text-slate-400 uppercase">Alamat Tersimpan</span>
-                    <span class="w-8 h-8 rounded-xl bg-teal-50 text-[#20B8A6] flex items-center justify-center">
-                        <i data-lucide="map-pin" class="w-4 h-4"></i>
-                    </span>
-                </div>
-                <div class="text-3xl font-black text-[#111B35]">{{ $savedAddresses->count() }}</div>
-                <a href="{{ route('customer.address.index') }}" class="text-[11px] font-bold text-[#4778D8] hover:underline">Kelola Alamat &rarr;</a>
-            </div>
-        </div>
-
-        <!-- Active Bookings Alert / Cards -->
+        {{-- Active Bookings --}}
         @if($activeBookings->count() > 0)
-            <div class="mb-10">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-bold text-lg text-[#111B35] flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#4778D8] animate-pulse"></span>
-                        Pesanan Sedang Berjalan
-                    </h3>
-                    <a href="{{ route('customer.booking.index', ['tab' => 'active']) }}" class="text-xs font-bold text-[#4778D8] hover:underline">
-                        Lihat Semua Aktif
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    @foreach($activeBookings as $active)
-                        <div class="glass-card rounded-3xl p-6 border border-white shadow-md relative overflow-hidden">
-                            <div class="flex items-start justify-between mb-4">
-                                <div>
-                                    <span class="font-mono text-xs font-bold text-[#4778D8]">{{ $active->kode_booking }}</span>
-                                    <div class="text-xs text-slate-400 mt-0.5">
-                                        Jadwal: {{ \Carbon\Carbon::parse($active->tanggal_booking)->translatedFormat('l, d F Y') }} &bull; {{ substr($active->jam_booking, 0, 5) }} WIB
-                                    </div>
-                                </div>
-                                @if($active->status === 'pending')
-                                    <span class="badge-status bg-amber-50 text-amber-700 border border-amber-200">Menunggu Konfirmasi</span>
-                                @elseif($active->status === 'waiting_quote_approval')
-                                    <span class="badge-status bg-purple-50 text-purple-700 border border-purple-200 animate-pulse">Konfirmasi Estimasi Harga</span>
-                                @elseif($active->status === 'confirmed')
-                                    <span class="badge-status bg-blue-50 text-blue-700 border border-blue-200">Dikonfirmasi</span>
-                                @elseif($active->status === 'assigned')
-                                    <span class="badge-status bg-teal-50 text-teal-700 border border-teal-200">Teknisi Ditugaskan</span>
-                                @elseif($active->status === 'in_progress')
-                                    <span class="badge-status bg-emerald-50 text-emerald-700 border border-emerald-200 animate-pulse">Dalam Pengerjaan</span>
-                                @endif
-                            </div>
-
-                            <!-- Services List in this booking -->
-                            <div class="bg-white/80 rounded-2xl p-4 border border-slate-100 mb-4 space-y-2">
-                                @foreach($active->details as $d)
-                                    <div class="flex items-center justify-between text-xs">
-                                        <span class="font-medium text-slate-800">{{ $d->nama_layanan }} (x{{ $d->jumlah }})</span>
-                                        <span class="font-bold text-[#111B35]">
-                                            @if($d->tipe_harga === 'estimasi' && !$d->harga_penawaran)
-                                                <span class="text-amber-600 font-semibold">Estimasi</span>
-                                            @else
-                                                Rp {{ number_format($d->subtotal, 0, ',', '.') }}
-                                            @endif
-                                        </span>
-                                    </div>
-                                @endforeach
-                            </div>
-
-                            <div class="flex items-center justify-between pt-2">
-                                <div>
-                                    <span class="text-[10px] text-slate-400 block">Total Biaya:</span>
-                                    <span class="text-base font-black text-[#111B35]">Rp {{ number_format($active->total_harga, 0, ',', '.') }}</span>
-                                </div>
-                                <a href="{{ route('customer.booking.show', $active->id) }}" class="px-4 py-2 rounded-xl bg-[#111B35] hover:bg-[#4778D8] text-white text-xs font-bold transition-colors flex items-center gap-1.5">
-                                    <span>Lihat Detail</span>
-                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                                </a>
-                            </div>
+        <div>
+            <h2 class="font-semibold text-sm text-[#1D1D1F] mb-3">Pesanan Aktif</h2>
+            <div class="space-y-3">
+                @foreach($activeBookings as $b)
+                @php
+                    $badges = ['completed'=>['#ECFDF5','#15803D','Selesai'],'pending'=>['#FFFBEB','#B45309','Menunggu'],'in_progress'=>['#EFF6FF','#1D4ED8','Dikerjakan'],'assigned'=>['#F0FDFA','#0F766E','Ditugaskan'],'cancelled'=>['#FEF2F2','#B91C1C','Dibatal'],'rejected'=>['#FEF2F2','#B91C1C','Ditolak'],'confirmed'=>['#EFF6FF','#1D4ED8','Konfirmasi'],'waiting_quote_approval'=>['#F5F3FF','#6D28D9','Estimasi']];
+                    [$bg,$col,$lbl] = $badges[$b->status] ?? ['#F5F5F7','#3A3A3C','Lainnya'];
+                @endphp
+                <div class="bg-white rounded-2xl p-5 border border-black/7">
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
+                        <div>
+                            <span class="font-mono font-bold text-xs" style="color:#0071E3;">{{ $b->kode_booking }}</span>
+                            <div class="font-semibold text-sm text-[#1D1D1F] mt-0.5">{{ $b->details->pluck('nama_layanan')->join(', ') }}</div>
                         </div>
-                    @endforeach
+                        <span style="background:{{ $bg }};color:{{ $col }};padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;">{{ $lbl }}</span>
+                    </div>
+                    <div class="text-xs text-[#8E8E93] flex gap-4 flex-wrap mb-3">
+                        <span>📅 {{ \Carbon\Carbon::parse($b->tanggal_booking)->format('d M Y') }}, {{ substr($b->jam_booking,0,5) }} WIB</span>
+                        @if($b->penugasan?->petugas?->user)
+                            <span>👤 Teknisi: <strong class="text-[#1D1D1F]">{{ $b->penugasan->petugas->user->name }}</strong></span>
+                        @endif
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-black/5">
+                        <span class="font-black text-sm text-[#1D1D1F]">Rp {{ number_format($b->total_harga,0,',','.') }}</span>
+                        <a href="{{ route('customer.booking.show', $b->id) }}" style="background:#F5F5F7;color:#1D1D1F;padding:6px 16px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(0,0,0,0.1);">Detail →</a>
+                    </div>
                 </div>
+                @endforeach
             </div>
+        </div>
         @endif
 
-        <!-- Recent Booking History Table -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white">
-            <div class="flex items-center justify-between mb-6">
-                <div>
-                    <h3 class="font-bold text-lg text-[#111B35]">Riwayat Pesanan Terbaru</h3>
-                    <p class="text-xs text-slate-500">Semua aktivitas pemesanan jasa yang pernah Anda buat.</p>
-                </div>
-                <a href="{{ route('customer.booking.index') }}" class="text-xs font-bold text-[#4778D8] hover:underline">
-                    Lihat Semua &rarr;
-                </a>
+        {{-- Recent History --}}
+        <div>
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-semibold text-sm text-[#1D1D1F]">Riwayat Pesanan</h2>
+                <a href="{{ route('customer.booking.index') }}" style="font-size:12px;font-weight:600;color:#0071E3;">Lihat semua →</a>
             </div>
-
             @if($recentHistory->count() > 0)
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs">
-                        <thead>
-                            <tr class="border-b border-slate-200 text-slate-400 uppercase font-semibold">
-                                <th class="pb-3 px-3">Kode</th>
-                                <th class="pb-3 px-3">Tanggal Servis</th>
-                                <th class="pb-3 px-3">Layanan</th>
-                                <th class="pb-3 px-3">Total Biaya</th>
-                                <th class="pb-3 px-3">Status</th>
-                                <th class="pb-3 px-3 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100">
-                            @foreach($recentHistory as $item)
-                                <tr class="hover:bg-white/50 transition-colors">
-                                    <td class="py-4 px-3 font-mono font-bold text-[#4778D8]">
-                                        {{ $item->kode_booking }}
-                                    </td>
-                                    <td class="py-4 px-3 text-slate-600">
-                                        {{ \Carbon\Carbon::parse($item->tanggal_booking)->translatedFormat('d M Y') }}
-                                        <span class="block text-[11px] text-slate-400">{{ substr($item->jam_booking, 0, 5) }} WIB</span>
-                                    </td>
-                                    <td class="py-4 px-3 font-medium text-slate-800">
-                                        {{ $item->details->pluck('nama_layanan')->join(', ') }}
-                                    </td>
-                                    <td class="py-4 px-3 font-black text-[#111B35]">
-                                        Rp {{ number_format($item->total_harga, 0, ',', '.') }}
-                                    </td>
-                                    <td class="py-4 px-3">
-                                        @if($item->status === 'completed')
-                                            <span class="badge-status bg-emerald-50 text-emerald-700">Selesai</span>
-                                        @elseif($item->status === 'in_progress')
-                                            <span class="badge-status bg-blue-50 text-blue-700">Pengerjaan</span>
-                                        @elseif($item->status === 'assigned')
-                                            <span class="badge-status bg-teal-50 text-teal-700">Ditugaskan</span>
-                                        @elseif($item->status === 'waiting_quote_approval')
-                                            <span class="badge-status bg-purple-50 text-purple-700">Tawaran Harga</span>
-                                        @elseif($item->status === 'pending')
-                                            <span class="badge-status bg-amber-50 text-amber-700">Pending</span>
-                                        @elseif(in_array($item->status, ['rejected', 'cancelled']))
-                                            <span class="badge-status bg-rose-50 text-rose-700">Dibatalkan</span>
-                                        @else
-                                            <span class="badge-status bg-slate-100 text-slate-700">{{ $item->status }}</span>
-                                        @endif
-                                    </td>
-                                    <td class="py-4 px-3 text-right">
-                                        <a href="{{ route('customer.booking.show', $item->id) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#4778D8] hover:text-white text-slate-700 font-semibold transition-colors">
-                                            <span>Detail</span>
-                                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                                        </a>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+            <div class="bg-white rounded-2xl border border-black/7 overflow-hidden">
+                @foreach($recentHistory as $b)
+                @php
+                    $badges = ['completed'=>['#ECFDF5','#15803D','Selesai'],'pending'=>['#FFFBEB','#B45309','Menunggu'],'in_progress'=>['#EFF6FF','#1D4ED8','Dikerjakan'],'assigned'=>['#F0FDFA','#0F766E','Ditugaskan'],'cancelled'=>['#FEF2F2','#B91C1C','Dibatal'],'rejected'=>['#FEF2F2','#B91C1C','Ditolak'],'confirmed'=>['#EFF6FF','#1D4ED8','Konfirmasi'],'waiting_quote_approval'=>['#F5F3FF','#6D28D9','Estimasi']];
+                    [$bg,$col,$lbl] = $badges[$b->status] ?? ['#F5F5F7','#3A3A3C','Lainnya'];
+                @endphp
+                <a href="{{ route('customer.booking.show', $b->id) }}" class="flex items-center justify-between p-4 border-b border-black/5 last:border-0 hover:bg-[#FAFAFA] transition group">
+                    <div>
+                        <div class="font-mono text-xs font-bold" style="color:#0071E3;">{{ $b->kode_booking }}</div>
+                        <div class="font-medium text-xs text-[#1D1D1F] mt-0.5">{{ $b->details->pluck('nama_layanan')->join(', ') }}</div>
+                        <div class="text-[11px] text-[#8E8E93]">{{ \Carbon\Carbon::parse($b->created_at)->format('d M Y') }}</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span style="background:{{ $bg }};color:{{ $col }};padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">{{ $lbl }}</span>
+                        <i data-lucide="chevron-right" style="width:14px;height:14px;color:#AEAEB2;"></i>
+                    </div>
+                </a>
+                @endforeach
+            </div>
             @else
-                <div class="text-center py-8">
-                    <p class="text-xs text-slate-400 mb-4">Belum ada riwayat pesanan.</p>
-                    <a href="{{ route('customer.booking.create') }}" class="px-5 py-2.5 rounded-xl bg-[#4778D8] text-white text-xs font-bold inline-block">
-                        Mulai Pesan Layanan
-                    </a>
-                </div>
+            <div class="bg-white rounded-2xl border border-black/7 p-10 text-center">
+                <p class="text-sm text-[#8E8E93]">Belum ada pesanan. <a href="{{ route('customer.booking.create') }}" style="color:#0071E3;font-weight:600;">Pesan sekarang →</a></p>
+            </div>
             @endif
+        </div>
+
+        {{-- Quick Links --}}
+        <div class="grid grid-cols-2 gap-3">
+            <a href="{{ route('customer.booking.index') }}" class="bg-white rounded-2xl p-5 border border-black/7 flex items-center gap-3 hover:shadow-sm transition">
+                <div class="w-10 h-10 rounded-xl bg-[#F5F5F7] flex items-center justify-center">
+                    <i data-lucide="clipboard-list" style="width:20px;height:20px;color:#3A3A3C;"></i>
+                </div>
+                <div>
+                    <div class="font-semibold text-sm text-[#1D1D1F]">Semua Pesanan</div>
+                    <div class="text-xs text-[#8E8E93]">Lihat riwayat lengkap</div>
+                </div>
+            </a>
+            <a href="{{ route('customer.address.index') }}" class="bg-white rounded-2xl p-5 border border-black/7 flex items-center gap-3 hover:shadow-sm transition">
+                <div class="w-10 h-10 rounded-xl bg-[#F5F5F7] flex items-center justify-center">
+                    <i data-lucide="map-pin" style="width:20px;height:20px;color:#3A3A3C;"></i>
+                </div>
+                <div>
+                    <div class="font-semibold text-sm text-[#1D1D1F]">Alamat Tersimpan</div>
+                    <div class="text-xs text-[#8E8E93]">Kelola alamat kamu</div>
+                </div>
+            </a>
         </div>
 
     </div>

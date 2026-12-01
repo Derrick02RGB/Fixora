@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Layanan;
 use App\Models\Pembayaran;
+use App\Models\Penugasan;
 use App\Models\Petugas;
 use App\Models\User;
-use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
@@ -29,9 +29,20 @@ class DashboardController extends Controller
             ->take(6)
             ->get();
 
+        $totalPenugasanGlobal = Penugasan::where('status_tugas', '!=', 'dibatalkan')->count();
+
         $availableTeknisi = Petugas::with('user')
-            ->where('status_ketersediaan', 'tersedia')
-            ->get();
+            ->withCount([
+                'penugasan as total_tugas' => fn ($q) => $q->where('status_tugas', '!=', 'dibatalkan'),
+                'penugasan as tugas_selesai' => fn ($q) => $q->where('status_tugas', 'selesai'),
+            ])
+            ->get()
+            ->map(function ($t) use ($totalPenugasanGlobal) {
+                $t->porsi_tugas_persen = $totalPenugasanGlobal > 0
+                    ? round(($t->total_tugas / $totalPenugasanGlobal) * 100, 1)
+                    : 0;
+                return $t;
+            });
 
         return view('admin.dashboard', compact(
             'totalBookings',
@@ -43,7 +54,8 @@ class DashboardController extends Controller
             'totalTeknisi',
             'totalLayanan',
             'recentBookings',
-            'availableTeknisi'
+            'availableTeknisi',
+            'totalPenugasanGlobal'
         ));
     }
 }

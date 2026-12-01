@@ -53,4 +53,30 @@ class Layanan extends Model
     {
         return $this->hasMany(DetailBooking::class, 'layanan_id');
     }
+
+    public function getFotoUrlAttribute(): string
+    {
+        if (!empty($this->foto)) {
+            if (str_starts_with($this->foto, 'http://') || str_starts_with($this->foto, 'https://')) {
+                return $this->foto;
+            }
+            if (str_starts_with($this->foto, 'images/')) {
+                return asset($this->foto);
+            }
+            return asset('storage/' . $this->foto);
+        }
+
+        $serviceImage = 'images/services/' . $this->slug . '.jpg';
+        if (!empty($this->slug) && file_exists(public_path($serviceImage))) {
+            return asset($serviceImage);
+        }
+
+        $slug = $this->kategori?->slug ?? 'perakitan-pemasangan';
+        $candidate = 'images/services/' . $slug . '.jpg';
+        if (file_exists(public_path($candidate))) {
+            return asset($candidate);
+        }
+
+        return asset('images/services/perakitan-pemasangan.jpg');
+    }
 }

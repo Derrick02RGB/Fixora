@@ -34,10 +34,10 @@ Route::get('/dashboard', function () {
         return redirect()->route('teknisi.dashboard');
     }
     return redirect()->route('customer.dashboard');
-})->middleware(['auth'])->name('dashboard');
+})->middleware(['auth', 'prevent-back'])->name('dashboard');
 
 // Customer Routes
-Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer.')->group(function () {
+Route::middleware(['auth', 'role:customer', 'prevent-back'])->prefix('customer')->name('customer.')->group(function () {
     Route::get('/dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
     
     // Booking
@@ -59,7 +59,7 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer
 });
 
 // Admin Routes
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin', 'prevent-back'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     // Bookings Management
@@ -90,7 +90,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 // Teknisi Routes
-Route::middleware(['auth', 'role:teknisi'])->prefix('teknisi')->name('teknisi.')->group(function () {
+Route::middleware(['auth', 'role:teknisi', 'prevent-back'])->prefix('teknisi')->name('teknisi.')->group(function () {
     Route::get('/dashboard', [TeknisiDashboardController::class, 'index'])->name('dashboard');
     Route::get('/tugas/{id}', [TeknisiDashboardController::class, 'showTask'])->name('task.show');
     Route::post('/tugas/{id}/status', [TeknisiDashboardController::class, 'updateStatus'])->name('task.update_status');
@@ -98,7 +98,7 @@ Route::middleware(['auth', 'role:teknisi'])->prefix('teknisi')->name('teknisi.')
 });
 
 // Profile Routes (Laravel Breeze default)
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'prevent-back'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

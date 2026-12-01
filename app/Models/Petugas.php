@@ -18,6 +18,11 @@ class Petugas extends Model
         'keahlian',
         'alamat',
         'status_ketersediaan', // 'tersedia', 'sibuk', 'tidak_aktif'
+        'persentase_komisi',
+    ];
+
+    protected $casts = [
+        'persentase_komisi' => 'integer',
     ];
 
     public function user(): BelongsTo

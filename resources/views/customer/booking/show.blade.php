@@ -3,17 +3,17 @@
 @section('title', 'Detail Booking ' . $booking->kode_booking . ' - FIXORA')
 
 @section('content')
-<div class="py-10 bg-[#F3F6FC]">
+<div class="py-10 bg-[#F5F5F7]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Breadcrumb & Top Action -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <a href="{{ route('customer.dashboard') }}" class="hover:text-[#4778D8]">Dashboard</a>
+                <a href="{{ route('customer.dashboard') }}" class="hover:text-[#0071E3]">Dashboard</a>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-                <a href="{{ route('customer.booking.index') }}" class="hover:text-[#4778D8]">Riwayat Booking</a>
+                <a href="{{ route('customer.booking.index') }}" class="hover:text-[#0071E3]">Riwayat Booking</a>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-                <span class="text-[#111B35] font-mono">{{ $booking->kode_booking }}</span>
+                <span class="text-[#1D1D1F] font-mono">{{ $booking->kode_booking }}</span>
             </div>
 
             @if(in_array($booking->status, ['pending', 'waiting_quote_approval']))
@@ -28,11 +28,11 @@
         </div>
 
         <!-- Order Header Card -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white mb-8">
+        <div class="apple-card rounded-3xl p-6 sm:p-8 border border-white mb-8">
             <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-100 gap-4 mb-6">
                 <div>
                     <span class="text-xs text-slate-400 block mb-0.5">Kode Pemesanan</span>
-                    <h1 class="text-2xl font-black font-mono text-[#111B35]">{{ $booking->kode_booking }}</h1>
+                    <h1 class="text-2xl font-black font-mono text-[#1D1D1F]">{{ $booking->kode_booking }}</h1>
                     <p class="text-xs text-slate-400 mt-1">Dibuat pada: {{ $booking->created_at->format('d M Y, H:i') }} WIB</p>
                 </div>
 
@@ -97,10 +97,10 @@
                                 $isCurrent = $idx === $currentIdx;
                             @endphp
                             <div class="flex flex-col items-center text-center p-2 rounded-xl {{ $isCurrent ? 'bg-blue-50/80 border border-blue-200' : '' }}">
-                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold mb-1.5 transition-all {{ $isPassed ? 'bg-[#4778D8] text-white shadow-sm' : 'bg-slate-100 text-slate-400' }}">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold mb-1.5 transition-all {{ $isPassed ? 'bg-[#0071E3] text-white shadow-sm' : 'bg-slate-100 text-slate-400' }}">
                                     <i data-lucide="{{ $step['icon'] }}" class="w-4 h-4"></i>
                                 </div>
-                                <span class="text-[11px] font-bold {{ $isCurrent ? 'text-[#4778D8]' : ($isPassed ? 'text-slate-800' : 'text-slate-400') }}">
+                                <span class="text-[11px] font-bold {{ $isCurrent ? 'text-[#0071E3]' : ($isPassed ? 'text-slate-800' : 'text-slate-400') }}">
                                     {{ $step['label'] }}
                                 </span>
                             </div>
@@ -117,7 +117,7 @@
         <!-- NOTIFICATION ACTIONS -->
         <!-- 1. QUOTE APPROVAL ALERT (If waiting_quote_approval) -->
         @if($booking->status === 'waiting_quote_approval')
-            <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-purple-200 bg-purple-50/50 mb-8 shadow-lg shadow-purple-500/5">
+            <div class="apple-card rounded-3xl p-6 sm:p-8 border-2 border-purple-200 bg-purple-50/50 mb-8 shadow-lg shadow-purple-500/5">
                 <div class="flex items-start gap-4 mb-4">
                     <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shrink-0">
                         <i data-lucide="calculator" class="w-6 h-6"></i>
@@ -127,7 +127,7 @@
                         <p class="text-xs text-purple-800 mt-1 leading-relaxed">
                             Admin telah menganalisis kebutuhan layanan estimasi Anda dan menetapkan penawaran total biaya pengerjaan sebesar:
                         </p>
-                        <div class="text-3xl font-black text-[#111B35] my-2">
+                        <div class="text-3xl font-black text-[#1D1D1F] my-2">
                             Rp {{ number_format($booking->total_harga, 0, ',', '.') }}
                         </div>
                         <p class="text-[11px] text-purple-700">Silakan konfirmasi persetujuan Anda sebelum pekerjaan dijadwalkan.</p>
@@ -137,7 +137,7 @@
                 <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-purple-200">
                     <form action="{{ route('customer.booking.approve_quote', $booking->id) }}" method="POST">
                         @csrf
-                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-[#4778D8] hover:opacity-95 text-white font-bold text-xs shadow-md flex items-center gap-2">
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#3A3A3C] text-white font-bold text-xs flex items-center gap-2 transition-colors">
                             <i data-lucide="check" class="w-4 h-4"></i>
                             <span>Setujui Penawaran Biaya</span>
                         </button>
@@ -159,15 +159,15 @@
             <div class="lg:col-span-7 space-y-8">
                 
                 <!-- Services Breakdown Card -->
-                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white">
-                    <h3 class="font-bold text-base text-[#111B35] mb-4">Rincian Layanan yang Dipesan</h3>
+                <div class="apple-card rounded-3xl p-6 sm:p-8 border border-white">
+                    <h3 class="font-bold text-base text-[#1D1D1F] mb-4">Rincian Layanan yang Dipesan</h3>
 
                     <div class="divide-y divide-slate-100">
                         @foreach($booking->details as $item)
                             <div class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
                                 <div>
                                     <div class="flex items-center gap-2 mb-1">
-                                        <h4 class="font-bold text-sm text-[#111B35]">{{ $item->nama_layanan }}</h4>
+                                        <h4 class="font-bold text-sm text-[#1D1D1F]">{{ $item->nama_layanan }}</h4>
                                         @if($item->tipe_harga === 'estimasi')
                                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">Estimasi</span>
                                         @else
@@ -184,7 +184,7 @@
 
                                 <div class="text-right shrink-0">
                                     <span class="text-[10px] text-slate-400 block">Subtotal</span>
-                                    <span class="font-black text-sm text-[#111B35]">
+                                    <span class="font-black text-sm text-[#1D1D1F]">
                                         @if($item->tipe_harga === 'estimasi' && !$item->harga_penawaran)
                                             <span class="text-amber-600 font-semibold text-xs">Menunggu Estimasi</span>
                                         @else
@@ -198,7 +198,7 @@
 
                     <div class="pt-6 mt-4 border-t border-slate-200/80 flex items-baseline justify-between">
                         <span class="text-sm font-bold text-slate-600">Total Biaya Pengerjaan:</span>
-                        <span class="text-2xl font-black text-[#111B35]">
+                        <span class="text-2xl font-black text-[#1D1D1F]">
                             Rp {{ number_format($booking->total_harga, 0, ',', '.') }}
                         </span>
                     </div>
@@ -207,22 +207,22 @@
                 <!-- Teknisi Information Card (If Assigned) -->
                 @if($booking->penugasan && $booking->penugasan->petugas)
                     @php $tek = $booking->penugasan->petugas; @endphp
-                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white">
+                    <div class="apple-card rounded-3xl p-6 sm:p-8 border border-white">
                         <div class="flex items-center justify-between mb-4">
-                            <h3 class="font-bold text-base text-[#111B35]">Informasi Mitra Teknisi</h3>
+                            <h3 class="font-bold text-base text-[#1D1D1F]">Informasi Mitra Teknisi</h3>
                             <span class="badge-status bg-teal-50 text-teal-700 text-xs">
                                 {{ strtoupper(str_replace('_', ' ', $booking->penugasan->status_tugas)) }}
                             </span>
                         </div>
 
-                        <div class="flex items-center gap-4 bg-[#F3F6FC] p-4 rounded-2xl border border-slate-200/60 mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-[#4778D8] text-white flex items-center justify-center font-bold text-lg">
+                        <div class="flex items-center gap-4 bg-[#F5F5F7] p-4 rounded-2xl border border-slate-200/60 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-[#0071E3] text-white flex items-center justify-center font-bold text-lg">
                                 {{ substr($tek->user->name, 0, 1) }}
                             </div>
                             <div class="flex-1">
-                                <h4 class="font-bold text-sm text-[#111B35]">{{ $tek->user->name }}</h4>
+                                <h4 class="font-bold text-sm text-[#1D1D1F]">{{ $tek->user->name }}</h4>
                                 <div class="text-xs text-slate-500">{{ $tek->keahlian ?? 'Spesialis Perbaikan Rumah' }}</div>
-                                <div class="text-xs font-semibold text-[#4778D8] mt-1 flex items-center gap-1">
+                                <div class="text-xs font-semibold text-[#0071E3] mt-1 flex items-center gap-1">
                                     <i data-lucide="phone" class="w-3.5 h-3.5"></i>
                                     {{ $tek->user->phone ?? '0812-xxxx-xxxx' }}
                                 </div>
@@ -240,10 +240,10 @@
 
                 <!-- Review Section (If Completed) -->
                 @if($booking->status === 'completed')
-                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white">
+                    <div class="apple-card rounded-3xl p-6 sm:p-8 border border-white">
                         <div class="flex items-center gap-2 mb-4">
                             <i data-lucide="star" class="w-5 h-5 text-amber-500 fill-amber-400"></i>
-                            <h3 class="font-bold text-base text-[#111B35]">Ulasan & Penilaian Pelanggan</h3>
+                            <h3 class="font-bold text-base text-[#1D1D1F]">Ulasan & Penilaian Pelanggan</h3>
                         </div>
 
                         @if($booking->ulasan)
@@ -258,7 +258,7 @@
                                 <p class="text-xs text-slate-700 italic">"{{ $booking->ulasan->komentar }}"</p>
                                 @if($booking->ulasan->balasan_admin)
                                     <div class="mt-3 p-3 rounded-xl bg-white border border-slate-200 text-xs">
-                                        <span class="font-bold text-[#4778D8] block">Balasan Fixora:</span>
+                                        <span class="font-bold text-[#0071E3] block">Balasan Fixora:</span>
                                         {{ $booking->ulasan->balasan_admin }}
                                     </div>
                                 @endif
@@ -295,17 +295,17 @@
                 @endif
 
                 <!-- Timeline Logs Card -->
-                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white">
-                    <h3 class="font-bold text-base text-[#111B35] mb-4">Riwayat Perjalanan Pesanan</h3>
+                <div class="apple-card rounded-3xl p-6 sm:p-8 border border-white">
+                    <h3 class="font-bold text-base text-[#1D1D1F] mb-4">Riwayat Perjalanan Pesanan</h3>
                     <div class="space-y-4 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-slate-200">
                         @foreach($booking->statusLogs as $log)
                             <div class="relative flex items-start gap-3 pl-1">
-                                <div class="w-6 h-6 rounded-full bg-[#4778D8] text-white flex items-center justify-center text-[10px] font-bold shrink-0 shadow-sm z-10">
+                                <div class="w-6 h-6 rounded-full bg-[#0071E3] text-white flex items-center justify-center text-[10px] font-bold shrink-0 shadow-sm z-10">
                                     <i data-lucide="check" class="w-3.5 h-3.5"></i>
                                 </div>
                                 <div class="flex-1 bg-white p-3 rounded-2xl border border-slate-100 shadow-sm text-xs">
                                     <div class="flex items-center justify-between mb-1">
-                                        <span class="font-bold text-[#111B35] uppercase tracking-wider text-[10px]">{{ $log->status_terbaru }}</span>
+                                        <span class="font-bold text-[#1D1D1F] uppercase tracking-wider text-[10px]">{{ $log->status_terbaru }}</span>
                                         <span class="text-[10px] text-slate-400">{{ $log->created_at->format('d M Y, H:i') }} WIB</span>
                                     </div>
                                     <p class="text-slate-600">{{ $log->keterangan }}</p>
@@ -324,16 +324,16 @@
             <div class="lg:col-span-5 space-y-8 sticky top-28">
                 
                 <!-- Jadwal & Lokasi Servis -->
-                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white">
-                    <h3 class="font-bold text-base text-[#111B35] pb-3 border-b border-slate-100 mb-4">
+                <div class="apple-card rounded-3xl p-6 sm:p-8 border border-white">
+                    <h3 class="font-bold text-base text-[#1D1D1F] pb-3 border-b border-slate-100 mb-4">
                         Jadwal & Lokasi Pelaksanaan
                     </h3>
 
                     <div class="space-y-4 text-xs">
                         <div>
                             <span class="text-slate-400 block mb-0.5">Jadwal Kedatangan:</span>
-                            <span class="font-bold text-sm text-[#111B35] flex items-center gap-1.5">
-                                <i data-lucide="calendar" class="w-4 h-4 text-[#4778D8]"></i>
+                            <span class="font-bold text-sm text-[#1D1D1F] flex items-center gap-1.5">
+                                <i data-lucide="calendar" class="w-4 h-4 text-[#0071E3]"></i>
                                 {{ \Carbon\Carbon::parse($booking->tanggal_booking)->translatedFormat('l, d F Y') }}
                             </span>
                             <span class="text-slate-600 font-semibold block mt-0.5">Pukul: {{ substr($booking->jam_booking, 0, 5) }} WIB</span>
@@ -362,9 +362,9 @@
                 </div>
 
                 <!-- Pembayaran Card -->
-                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white">
+                <div class="apple-card rounded-3xl p-6 sm:p-8 border border-white">
                     <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-                        <h3 class="font-bold text-base text-[#111B35]">Status Pembayaran</h3>
+                        <h3 class="font-bold text-base text-[#1D1D1F]">Status Pembayaran</h3>
                         @if($booking->pembayaran && $booking->pembayaran->status_pembayaran === 'lunas')
                             <span class="badge-status bg-emerald-50 text-emerald-700 text-xs font-bold">LUNAS</span>
                         @elseif($booking->pembayaran && $booking->pembayaran->status_pembayaran === 'menunggu_verifikasi')
@@ -394,14 +394,14 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Cara Pembayaran:</label>
                                 <div class="grid grid-cols-2 gap-3">
-                                    <label class="p-3 rounded-xl border border-slate-200 has-[:checked]:border-[#4778D8] has-[:checked]:bg-blue-50/50 cursor-pointer text-xs font-semibold">
-                                        <input type="radio" name="metode_pembayaran" value="transfer_bank" checked onchange="togglePayMethod('transfer')" class="text-[#4778D8]">
-                                        <span class="block mt-1 font-bold text-[#111B35]">Transfer Bank</span>
+                                    <label class="p-3 rounded-xl border border-slate-200 has-[:checked]:border-[#0071E3] has-[:checked]:bg-blue-50/50 cursor-pointer text-xs font-semibold">
+                                        <input type="radio" name="metode_pembayaran" value="transfer_bank" checked onchange="togglePayMethod('transfer')" class="text-[#0071E3]">
+                                        <span class="block mt-1 font-bold text-[#1D1D1F]">Transfer Bank</span>
                                         <span class="text-[10px] text-slate-400">BCA, Mandiri, BRI</span>
                                     </label>
-                                    <label class="p-3 rounded-xl border border-slate-200 has-[:checked]:border-[#4778D8] has-[:checked]:bg-blue-50/50 cursor-pointer text-xs font-semibold">
-                                        <input type="radio" name="metode_pembayaran" value="tunai" onchange="togglePayMethod('cash')" class="text-[#4778D8]">
-                                        <span class="block mt-1 font-bold text-[#111B35]">Bayar Tunai</span>
+                                    <label class="p-3 rounded-xl border border-slate-200 has-[:checked]:border-[#0071E3] has-[:checked]:bg-blue-50/50 cursor-pointer text-xs font-semibold">
+                                        <input type="radio" name="metode_pembayaran" value="tunai" onchange="togglePayMethod('cash')" class="text-[#0071E3]">
+                                        <span class="block mt-1 font-bold text-[#1D1D1F]">Bayar Tunai</span>
                                         <span class="text-[10px] text-slate-400">Bayar langsung saat teknisi tiba</span>
                                     </label>
                                 </div>
@@ -409,14 +409,14 @@
 
                             <!-- Panel Info Rekening Bank -->
                             <div id="transferInfoPanel" class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs space-y-3">
-                                <span class="font-bold text-[#111B35] block">Rekening Resmi FIXORA:</span>
+                                <span class="font-bold text-[#1D1D1F] block">Rekening Resmi FIXORA:</span>
                                 <div class="bg-white p-3 rounded-xl border border-blue-100 flex items-center justify-between">
                                     <div>
                                         <div class="text-[10px] text-slate-400">Bank Central Asia (BCA)</div>
-                                        <div class="font-mono font-black text-sm text-[#111B35]">8210-9844-21</div>
+                                        <div class="font-mono font-black text-sm text-[#1D1D1F]">8210-9844-21</div>
                                         <div class="text-[10px] text-slate-500">a.n. PT FIXORA SOLUSI RUMAH</div>
                                     </div>
-                                    <span class="text-[10px] font-bold text-[#4778D8] bg-blue-50 px-2 py-1 rounded">BCA</span>
+                                    <span class="text-[10px] font-bold text-[#0071E3] bg-blue-50 px-2 py-1 rounded">BCA</span>
                                 </div>
 
                                 <div class="space-y-2 pt-2">
@@ -434,7 +434,7 @@
                                     </div>
                                     <div>
                                         <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Upload Bukti Transfer (Foto / Screenshot)</label>
-                                        <input type="file" name="bukti_transfer" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#4778D8] file:text-white">
+                                        <input type="file" name="bukti_transfer" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0071E3] file:text-white">
                                     </div>
                                 </div>
                             </div>
@@ -445,7 +445,7 @@
                                 Anda memilih <strong>Bayar Tunai</strong>. Pembayaran dilakukan secara langsung kepada teknisi setelah seluruh pekerjaan servis selesai dikerjakan.
                             </div>
 
-                            <button type="submit" class="w-full py-3 rounded-2xl bg-[#111B35] hover:bg-[#4778D8] text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center gap-2">
+                            <button type="submit" class="w-full py-3 rounded-2xl bg-[#1D1D1F] hover:bg-[#0071E3] text-white font-bold text-xs shadow-md transition-colors flex items-center justify-center gap-2">
                                 <i data-lucide="send" class="w-4 h-4"></i>
                                 <span>Kirim Informasi Pembayaran</span>
                             </button>

@@ -3,143 +3,92 @@
 @section('title', 'Riwayat Pesanan - FIXORA')
 
 @section('content')
-<div class="py-10 bg-[#F3F6FC]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#4778D8]">Aktivitas Layanan</span>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111B35] tracking-tight mt-1">
-                    Daftar Pesanan Saya
-                </h1>
-                <p class="text-xs sm:text-sm text-slate-500">Pantau status pelaksanaan servis dan riwayat pemesanan Anda.</p>
+<div class="bg-[#F5F5F7] min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
+
+        <div class="flex items-center justify-between">
+            <h1 class="font-black text-xl text-[#1D1D1F]">Pesanan Saya</h1>
+            <a href="{{ route('customer.booking.create') }}" style="background:#1D1D1F;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:7px;">
+                <i data-lucide="plus" style="width:15px;height:15px;"></i> Pesan Baru
+            </a>
+        </div>
+
+        {{-- Filter --}}
+        <form method="GET" action="{{ route('customer.booking.index') }}" class="bg-white rounded-2xl p-4 border border-black/7 flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+                <i data-lucide="search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#AEAEB2;"></i>
+                <input type="text" name="q" value="{{ $search }}" placeholder="Cari kode, layanan, nama teknisi..." style="width:100%;border:1px solid rgba(0,0,0,0.12);border-radius:10px;padding:9px 13px 9px 38px;font-size:13.5px;outline:none;background:#fff;color:#1D1D1F;">
             </div>
-            <a href="{{ route('customer.booking.create') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#4778D8] hover:bg-[#3560BC] text-white font-bold text-xs shadow-md transition-all shrink-0">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                <span>Pesan Layanan Baru</span>
+            <select name="status" style="border:1px solid rgba(0,0,0,0.12);border-radius:10px;padding:9px 13px;font-size:13.5px;min-width:160px;outline:none;background:#fff;color:#1D1D1F;" onchange="this.form.submit()">
+                <option value="all" {{ $statusFilter==='all'?'selected':'' }}>Semua Status</option>
+                <option value="pending" {{ $statusFilter==='pending'?'selected':'' }}>Menunggu</option>
+                <option value="waiting_quote_approval" {{ $statusFilter==='waiting_quote_approval'?'selected':'' }}>Estimasi Harga</option>
+                <option value="confirmed" {{ $statusFilter==='confirmed'?'selected':'' }}>Dikonfirmasi</option>
+                <option value="assigned" {{ $statusFilter==='assigned'?'selected':'' }}>Ditugaskan</option>
+                <option value="in_progress" {{ $statusFilter==='in_progress'?'selected':'' }}>Dikerjakan</option>
+                <option value="completed" {{ $statusFilter==='completed'?'selected':'' }}>Selesai</option>
+                <option value="cancelled" {{ $statusFilter==='cancelled'?'selected':'' }}>Dibatalkan</option>
+            </select>
+            <button type="submit" style="background:#1D1D1F;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">
+                <i data-lucide="filter" style="width:15px;height:15px;"></i> Filter
+            </button>
+            @if($search || $statusFilter !== 'all')
+                <a href="{{ route('customer.booking.index') }}" style="background:#F5F5F7;color:#1D1D1F;padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid rgba(0,0,0,0.1);white-space:nowrap;">Reset</a>
+            @endif
+        </form>
+
+        {{-- Tabs --}}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            @php $curTab = $statusFilter !== 'all' ? '' : $tab; @endphp
+            @foreach([['tab'=>'all','label'=>'Semua'],['tab'=>'active','label'=>'Aktif'],['tab'=>'completed','label'=>'Selesai'],['tab'=>'cancelled','label'=>'Dibatal']] as $t)
+            <a href="{{ route('customer.booking.index', ['tab'=>$t['tab']]) }}"
+               style="padding:7px 16px;border-radius:999px;font-size:12px;font-weight:600;{{ ($curTab===$t['tab'] && !request('status') || (!$curTab && $t['tab']==='all' && $statusFilter==='all')) ? 'background:#1D1D1F;color:#fff;' : 'background:#F5F5F7;color:#1D1D1F;border:1px solid rgba(0,0,0,0.1);' }}">
+                {{ $t['label'] }}
             </a>
+            @endforeach
         </div>
 
-        <!-- Filter Tabs -->
-        <div class="flex items-center gap-2 p-1.5 rounded-2xl bg-white border border-slate-200/80 mb-8 max-w-md shadow-sm">
-            <a href="{{ route('customer.booking.index', ['tab' => 'all']) }}" class="flex-1 py-2 text-center rounded-xl text-xs font-bold transition-all {{ $tab === 'all' ? 'bg-[#111B35] text-white shadow-sm' : 'text-slate-500 hover:text-[#111B35]' }}">
-                Semua
-            </a>
-            <a href="{{ route('customer.booking.index', ['tab' => 'active']) }}" class="flex-1 py-2 text-center rounded-xl text-xs font-bold transition-all {{ $tab === 'active' ? 'bg-[#111B35] text-white shadow-sm' : 'text-slate-500 hover:text-[#111B35]' }}">
-                Aktif
-            </a>
-            <a href="{{ route('customer.booking.index', ['tab' => 'completed']) }}" class="flex-1 py-2 text-center rounded-xl text-xs font-bold transition-all {{ $tab === 'completed' ? 'bg-[#111B35] text-white shadow-sm' : 'text-slate-500 hover:text-[#111B35]' }}">
-                Selesai
-            </a>
-            <a href="{{ route('customer.booking.index', ['tab' => 'cancelled']) }}" class="flex-1 py-2 text-center rounded-xl text-xs font-bold transition-all {{ $tab === 'cancelled' ? 'bg-[#111B35] text-white shadow-sm' : 'text-slate-500 hover:text-[#111B35]' }}">
-                Dibatalkan
-            </a>
-        </div>
-
-        <!-- Bookings List -->
+        {{-- List --}}
         @if($bookings->count() > 0)
-            <div class="space-y-4">
-                @foreach($bookings as $b)
-                    <div class="glass-card rounded-3xl p-6 border border-white hover:border-[#4778D8]/20 transition-all shadow-sm">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3 mb-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-2xl bg-blue-50 text-[#4778D8] flex items-center justify-center font-bold">
-                                    <i data-lucide="wrench" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <span class="font-mono text-sm font-bold text-[#111B35]">{{ $b->kode_booking }}</span>
-                                    <span class="block text-[11px] text-slate-400">Dipesan pada {{ $b->created_at->format('d M Y, H:i') }} WIB</span>
-                                </div>
-                            </div>
-
-                            <!-- Status Badge -->
-                            <div>
-                                @if($b->status === 'completed')
-                                    <span class="badge-status bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                        <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Selesai
-                                    </span>
-                                @elseif($b->status === 'in_progress')
-                                    <span class="badge-status bg-blue-50 text-blue-700 border border-blue-200 animate-pulse">
-                                        <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Dalam Pengerjaan
-                                    </span>
-                                @elseif($b->status === 'assigned')
-                                    <span class="badge-status bg-teal-50 text-teal-700 border border-teal-200">
-                                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i> Teknisi Ditugaskan
-                                    </span>
-                                @elseif($b->status === 'waiting_quote_approval')
-                                    <span class="badge-status bg-purple-50 text-purple-700 border border-purple-200 animate-pulse">
-                                        <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Menunggu Persetujuan Harga
-                                    </span>
-                                @elseif($b->status === 'confirmed')
-                                    <span class="badge-status bg-blue-50 text-blue-700 border border-blue-200">
-                                        <i data-lucide="check" class="w-3.5 h-3.5"></i> Dikonfirmasi (Siap Jadwal)
-                                    </span>
-                                @elseif($b->status === 'pending')
-                                    <span class="badge-status bg-amber-50 text-amber-700 border border-amber-200">
-                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i> Menunggu Konfirmasi Admin
-                                    </span>
-                                @elseif(in_array($b->status, ['rejected', 'cancelled']))
-                                    <span class="badge-status bg-rose-50 text-rose-700 border border-rose-200">
-                                        <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Dibatalkan
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-
-                        <!-- Service Details & Schedule Info -->
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                            <div class="md:col-span-7 space-y-2">
-                                <div class="text-xs font-semibold text-slate-700">Layanan yang dipesan:</div>
-                                <div class="flex flex-wrap gap-2">
-                                    @foreach($b->details as $d)
-                                        <span class="px-3 py-1 rounded-xl bg-[#F3F6FC] text-slate-700 text-xs font-medium border border-slate-200/60">
-                                            {{ $d->nama_layanan }} (x{{ $d->jumlah }})
-                                        </span>
-                                    @endforeach
-                                </div>
-                                <div class="text-[11px] text-slate-400 pt-1 flex items-center gap-1.5">
-                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i>
-                                    <span>{{ $b->alamat }}, {{ $b->kota }}</span>
-                                </div>
-                            </div>
-
-                            <div class="md:col-span-3 text-left md:text-right border-t md:border-t-0 pt-3 md:pt-0">
-                                <span class="text-[11px] text-slate-400 block">Jadwal Kedatangan:</span>
-                                <span class="text-xs font-bold text-slate-800">
-                                    {{ \Carbon\Carbon::parse($b->tanggal_booking)->translatedFormat('l, d M Y') }}
-                                </span>
-                                <span class="block text-xs text-slate-500">{{ substr($b->jam_booking, 0, 5) }} WIB</span>
-                                <div class="mt-2 text-base font-black text-[#111B35]">
-                                    Rp {{ number_format($b->total_harga, 0, ',', '.') }}
-                                </div>
-                            </div>
-
-                            <div class="md:col-span-2 text-right">
-                                <a href="{{ route('customer.booking.show', $b->id) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#111B35] hover:bg-[#4778D8] text-white font-bold text-xs transition-colors">
-                                    <span>Lihat Detail</span>
-                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                                </a>
-                            </div>
+        <div class="space-y-3">
+            @foreach($bookings as $b)
+            @php
+                $badges = ['completed'=>['#ECFDF5','#15803D','Selesai'],'pending'=>['#FFFBEB','#B45309','Menunggu'],'in_progress'=>['#EFF6FF','#1D4ED8','Dikerjakan'],'assigned'=>['#F0FDFA','#0F766E','Ditugaskan'],'cancelled'=>['#FEF2F2','#B91C1C','Dibatal'],'rejected'=>['#FEF2F2','#B91C1C','Ditolak'],'confirmed'=>['#EFF6FF','#1D4ED8','Konfirmasi'],'waiting_quote_approval'=>['#F5F3FF','#6D28D9','Estimasi']];
+                [$bg,$col,$lbl] = $badges[$b->status] ?? ['#F5F5F7','#3A3A3C','Lainnya'];
+            @endphp
+            <div class="bg-white rounded-2xl border border-black/7 p-5">
+                <div class="flex items-start justify-between gap-4 mb-3">
+                    <div>
+                        <span class="font-mono font-bold text-xs" style="color:#0071E3;">{{ $b->kode_booking }}</span>
+                        <div class="font-semibold text-sm text-[#1D1D1F] mt-0.5">{{ $b->details->pluck('nama_layanan')->join(', ') }}</div>
+                        <div class="text-xs text-[#8E8E93] mt-0.5">
+                            {{ \Carbon\Carbon::parse($b->tanggal_booking)->format('d M Y') }}, {{ substr($b->jam_booking,0,5) }} WIB
+                            @if($b->penugasan?->petugas?->user)
+                                · Teknisi: <strong class="text-[#1D1D1F]">{{ $b->penugasan->petugas->user->name }}</strong>
+                            @endif
                         </div>
                     </div>
-                @endforeach
+                    <span style="background:{{ $bg }};color:{{ $col }};padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0;">{{ $lbl }}</span>
+                </div>
 
-                <div class="pt-6">
-                    {{ $bookings->links() }}
+                <div class="flex items-center justify-between pt-3 border-t border-black/5">
+                    <span class="font-black text-sm text-[#1D1D1F]">Rp {{ number_format($b->total_harga,0,',','.') }}</span>
+                    <div class="flex gap-2">
+                        @if($b->status === 'completed' && !$b->ulasan)
+                        <a href="{{ route('customer.booking.show', $b->id) }}#review" style="background:#0071E3;color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;">Beri Ulasan</a>
+                        @endif
+                        <a href="{{ route('customer.booking.show', $b->id) }}" style="background:#F5F5F7;color:#1D1D1F;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(0,0,0,0.1);">Detail →</a>
+                    </div>
                 </div>
             </div>
+            @endforeach
+        </div>
+        <div>{{ $bookings->links() }}</div>
         @else
-            <div class="glass-card rounded-3xl p-12 text-center max-w-md mx-auto border border-white">
-                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-                    <i data-lucide="calendar-x" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-lg font-bold text-[#111B35] mb-1">Tidak Ada Pesanan</h3>
-                <p class="text-xs text-slate-500 mb-6">Belum ada data pesanan pada filter tab ini.</p>
-                <a href="{{ route('customer.booking.create') }}" class="px-5 py-2.5 rounded-xl bg-[#4778D8] text-white text-xs font-bold inline-block">
-                    Pesan Layanan Sekarang
-                </a>
-            </div>
+        <div class="bg-white rounded-2xl border border-black/7 p-16 text-center">
+            <p class="text-sm text-[#8E8E93] mb-4">Tidak ada pesanan ditemukan.</p>
+            <a href="{{ route('customer.booking.create') }}" style="background:#1D1D1F;color:#fff;padding:12px 24px;border-radius:999px;font-weight:700;font-size:14px;display:inline-block;">Pesan Layanan Sekarang</a>
+        </div>
         @endif
 
     </div>

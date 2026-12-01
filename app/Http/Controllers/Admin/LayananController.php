@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\KategoriLayanan;
 use App\Models\Layanan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class LayananController extends Controller
@@ -75,6 +76,11 @@ class LayananController extends Controller
         return redirect()->route('admin.layanan.index')->with('success', 'Layanan baru berhasil ditambahkan!');
     }
 
+    public function show($id)
+    {
+        return redirect()->route('admin.layanan.edit', $id);
+    }
+
     public function edit($id)
     {
         $layanan = Layanan::findOrFail($id);
@@ -101,6 +107,9 @@ class LayananController extends Controller
 
         $fotoPath = $layanan->foto;
         if ($request->hasFile('foto')) {
+            if ($layanan->foto) {
+                Storage::disk('public')->delete($layanan->foto);
+            }
             $fotoPath = $request->file('foto')->store('layanan_foto', 'public');
         }
 
@@ -122,6 +131,16 @@ class LayananController extends Controller
     public function destroy($id)
     {
         $layanan = Layanan::findOrFail($id);
+
+        if ($layanan->detailBookings()->count() > 0) {
+            return redirect()->route('admin.layanan.index')
+                ->with('error', 'Layanan ini tidak dapat dihapus karena sudah memiliki riwayat pemesanan. Silakan nonaktifkan statusnya lewat menu Edit.');
+        }
+
+        if ($layanan->foto) {
+            Storage::disk('public')->delete($layanan->foto);
+        }
+
         $layanan->delete();
 
         return redirect()->route('admin.layanan.index')->with('success', 'Layanan berhasil dihapus!');

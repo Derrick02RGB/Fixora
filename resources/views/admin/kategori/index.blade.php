@@ -1,138 +1,140 @@
 @extends('layouts.admin')
 
-@section('title', 'Kategori Layanan - FIXORA Admin')
-@section('header_title', 'Kelola Kategori Layanan')
+@section('title', 'Kategori Layanan - FIXORA')
+@section('header_title', 'Kategori Layanan')
 
 @section('content')
-<div class="space-y-6">
-    
-    <div class="flex items-center justify-between">
-        <div>
-            <h3 class="font-bold text-base text-[#111B35]">Daftar 7 Kategori FIXORA</h3>
-            <p class="text-xs text-slate-400">Setiap kategori mengelompokkan spesialisasi jasa perawatan rumah.</p>
-        </div>
-        <button type="button" onclick="openAddModal()" class="px-5 py-2.5 rounded-xl bg-[#4778D8] hover:bg-[#3560BC] text-white font-bold text-xs shadow-md transition-colors flex items-center gap-1.5">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Tambah Kategori</span>
+<div class="space-y-5">
+
+    <div class="flex justify-end">
+        <button onclick="document.getElementById('modal-add').classList.remove('hidden')" class="apple-btn apple-btn-dark">
+            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Kategori
         </button>
     </div>
 
-    <!-- Categories Grid / Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        @foreach($categories as $cat)
-            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#4778D8] flex items-center justify-center font-bold">
-                            <i data-lucide="{{ $cat->icon ?? 'layers' }}" class="w-6 h-6"></i>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold {{ $cat->status ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-400' }}">
-                            {{ $cat->status ? 'Aktif' : 'Nonaktif' }}
-                        </span>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        @forelse($categories as $cat)
+        <div class="apple-card p-5">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-[#F5F5F7] flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="{{ $cat->icon ?? 'wrench' }}" class="w-5 h-5 text-[#3A3A3C]"></i>
                     </div>
-
-                    <h4 class="font-bold text-base text-[#111B35] mb-1">{{ $cat->nama_kategori }}</h4>
-                    <span class="text-[11px] font-mono text-slate-400 block mb-2">Slug: {{ $cat->slug }}</span>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-4">{{ $cat->deskripsi }}</p>
-                </div>
-
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span class="font-bold text-[#4778D8]">{{ $cat->layanan_count }} Jasa Terdaftar</span>
-                    
-                    <div class="flex items-center gap-1">
-                        <button type="button" onclick="openEditModal({{ json_encode($cat) }})" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 transition-colors" title="Edit Kategori">
-                            <i data-lucide="edit-3" class="w-4 h-4"></i>
-                        </button>
-                        <form action="{{ route('admin.kategori.destroy', $cat->id) }}" method="POST" onsubmit="return confirm('Hapus kategori ini?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors" title="Hapus Kategori">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </form>
+                    <div>
+                        <div class="font-semibold text-sm text-[#1D1D1F]">{{ $cat->nama_kategori }}</div>
+                        <div class="text-xs text-[#8E8E93] mt-0.5">{{ $cat->layanan_count }} layanan</div>
                     </div>
                 </div>
+                @if($cat->status)
+                    <span class="badge badge-green flex-shrink-0">Aktif</span>
+                @else
+                    <span class="badge badge-gray flex-shrink-0">Nonaktif</span>
+                @endif
             </div>
-        @endforeach
+            @if($cat->deskripsi)
+            <p class="text-xs text-[#8E8E93] mt-3 leading-relaxed">{{ $cat->deskripsi }}</p>
+            @endif
+            <div class="flex gap-2 mt-4 pt-3 border-t border-black/5">
+                <button onclick="openEdit({{ $cat->id }}, '{{ addslashes($cat->nama_kategori) }}', '{{ addslashes($cat->deskripsi ?? '') }}', '{{ $cat->icon ?? 'wrench' }}', {{ $cat->status ? 'true' : 'false' }})"
+                    class="apple-btn apple-btn-secondary text-xs py-1.5 flex-1 justify-center">Edit</button>
+                @if($cat->layanan_count === 0)
+                <form method="POST" action="{{ route('admin.kategori.destroy', $cat->id) }}" onsubmit="return confirm('Hapus kategori ini?')">
+                    @csrf @method('DELETE')
+                    <button type="submit" class="apple-btn text-xs py-1.5 px-3 text-[#B91C1C] bg-[#FEF2F2] hover:bg-[#FEE2E2]">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </form>
+                @endif
+            </div>
+        </div>
+        @empty
+        <div class="col-span-3 text-center py-16 text-[#8E8E93] text-sm">
+            Belum ada kategori layanan.
+        </div>
+        @endforelse
     </div>
-
 </div>
 
-<!-- Modal Add / Edit Kategori -->
-<div id="modalKategori" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
-            <h3 class="font-bold text-base text-[#111B35]" id="modalTitle">Tambah Kategori Baru</h3>
-            <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+{{-- Add Modal --}}
+<div id="modal-add" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" style="background:rgba(0,0,0,0.4);">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl">
+        <div class="p-5 border-b border-black/5 flex items-center justify-between">
+            <h3 class="font-semibold text-sm text-[#1D1D1F]">Tambah Kategori</h3>
+            <button onclick="document.getElementById('modal-add').classList.add('hidden')" class="text-[#8E8E93] hover:text-[#1D1D1F]">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
-
-        <form id="formKategori" method="POST" class="space-y-4">
+        <form method="POST" action="{{ route('admin.kategori.store') }}" class="p-5 space-y-3">
             @csrf
-            <input type="hidden" name="_method" id="methodField" value="POST">
-
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Kategori</label>
-                <input type="text" name="nama_kategori" id="namaKategori" required placeholder="Misal: Servis AC"
-                    class="w-full py-2.5 px-3 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#4778D8]">
+                <label class="block text-xs font-semibold text-[#3A3A3C] mb-1.5">Nama Kategori</label>
+                <input type="text" name="nama_kategori" required class="apple-input" placeholder="Contoh: AC & Pendingin Udara">
             </div>
-
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Icon (Lucide Icon Name)</label>
-                <input type="text" name="icon" id="iconKategori" placeholder="wrench, sparkles, air-vent, zap, droplets, home, trees"
-                    class="w-full py-2.5 px-3 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#4778D8]">
+                <label class="block text-xs font-semibold text-[#3A3A3C] mb-1.5">Ikon (Lucide icon name)</label>
+                <input type="text" name="icon" class="apple-input" placeholder="Contoh: wind, zap, droplets">
             </div>
-
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Deskripsi Singkat</label>
-                <textarea name="deskripsi" id="deskripsiKategori" rows="3" class="w-full py-2.5 px-3 bg-[#F3F6FC] border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#4778D8]"></textarea>
+                <label class="block text-xs font-semibold text-[#3A3A3C] mb-1.5">Deskripsi</label>
+                <textarea name="deskripsi" rows="2" class="apple-input resize-none" placeholder="Deskripsi singkat kategori..."></textarea>
             </div>
-
-            <div class="flex items-center gap-2 pt-2">
-                <input type="checkbox" id="statusCat" name="status" value="1" checked class="rounded border-slate-300 text-[#4778D8]">
-                <label for="statusCat" class="text-xs font-bold text-slate-700">Aktifkan Kategori</label>
+            <div class="flex items-center gap-2">
+                <input type="checkbox" name="status" id="add_status" value="1" checked class="w-4 h-4 rounded">
+                <label for="add_status" class="text-xs font-semibold text-[#3A3A3C]">Aktif</label>
             </div>
-
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">
-                    Batal
-                </button>
-                <button type="submit" class="px-5 py-2 rounded-xl bg-[#4778D8] text-white text-xs font-bold shadow-md">
-                    Simpan
-                </button>
+            <div class="flex gap-2 pt-2">
+                <button type="submit" class="apple-btn apple-btn-dark flex-1 justify-center">Simpan</button>
+                <button type="button" onclick="document.getElementById('modal-add').classList.add('hidden')" class="apple-btn apple-btn-secondary">Batal</button>
             </div>
         </form>
     </div>
 </div>
-@endsection
+
+{{-- Edit Modal --}}
+<div id="modal-edit" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" style="background:rgba(0,0,0,0.4);">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl">
+        <div class="p-5 border-b border-black/5 flex items-center justify-between">
+            <h3 class="font-semibold text-sm text-[#1D1D1F]">Edit Kategori</h3>
+            <button onclick="document.getElementById('modal-edit').classList.add('hidden')" class="text-[#8E8E93] hover:text-[#1D1D1F]">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <form id="form-edit" method="POST" action="" class="p-5 space-y-3">
+            @csrf @method('PUT')
+            <div>
+                <label class="block text-xs font-semibold text-[#3A3A3C] mb-1.5">Nama Kategori</label>
+                <input type="text" id="edit_nama" name="nama_kategori" required class="apple-input">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-[#3A3A3C] mb-1.5">Ikon</label>
+                <input type="text" id="edit_icon" name="icon" class="apple-input">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-[#3A3A3C] mb-1.5">Deskripsi</label>
+                <textarea id="edit_desc" name="deskripsi" rows="2" class="apple-input resize-none"></textarea>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="checkbox" name="status" id="edit_status" value="1" class="w-4 h-4 rounded">
+                <label for="edit_status" class="text-xs font-semibold text-[#3A3A3C]">Aktif</label>
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button type="submit" class="apple-btn apple-btn-dark flex-1 justify-center">Simpan Perubahan</button>
+                <button type="button" onclick="document.getElementById('modal-edit').classList.add('hidden')" class="apple-btn apple-btn-secondary">Batal</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 @push('scripts')
 <script>
-    function openAddModal() {
-        document.getElementById('modalTitle').textContent = 'Tambah Kategori Baru';
-        document.getElementById('formKategori').action = "{{ route('admin.kategori.store') }}";
-        document.getElementById('methodField').value = 'POST';
-        document.getElementById('namaKategori').value = '';
-        document.getElementById('iconKategori').value = 'wrench';
-        document.getElementById('deskripsiKategori').value = '';
-        document.getElementById('statusCat').checked = true;
-        document.getElementById('modalKategori').classList.remove('hidden');
-    }
-
-    function openEditModal(cat) {
-        document.getElementById('modalTitle').textContent = 'Edit Kategori: ' + cat.nama_kategori;
-        document.getElementById('formKategori').action = "/admin/kategori/" + cat.id;
-        document.getElementById('methodField').value = 'PUT';
-        document.getElementById('namaKategori').value = cat.nama_kategori;
-        document.getElementById('iconKategori').value = cat.icon || 'wrench';
-        document.getElementById('deskripsiKategori').value = cat.deskripsi || '';
-        document.getElementById('statusCat').checked = cat.status ? true : false;
-        document.getElementById('modalKategori').classList.remove('hidden');
-    }
-
-    function closeModal() {
-        document.getElementById('modalKategori').classList.add('hidden');
-    }
+function openEdit(id, nama, desc, icon, status) {
+    document.getElementById('form-edit').action = '/admin/kategori/' + id;
+    document.getElementById('edit_nama').value = nama;
+    document.getElementById('edit_desc').value = desc;
+    document.getElementById('edit_icon').value = icon;
+    document.getElementById('edit_status').checked = status;
+    document.getElementById('modal-edit').classList.remove('hidden');
+}
 </script>
 @endpush
+@endsection

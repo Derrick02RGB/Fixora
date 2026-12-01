@@ -22,7 +22,11 @@ class BookingController extends Controller
             ->latest();
 
         if ($status !== 'all' && !empty($status)) {
-            $query->where('status', $status);
+            if ($status === 'cancelled') {
+                $query->whereIn('status', ['cancelled', 'rejected']);
+            } else {
+                $query->where('status', $status);
+            }
         }
 
         if ($request->filled('q')) {
@@ -34,6 +38,12 @@ class BookingController extends Controller
                     ->orWhereHas('user', function ($u) use ($q) {
                         $u->where('name', 'like', "%{$q}%")
                           ->orWhere('email', 'like', "%{$q}%");
+                    })
+                    ->orWhereHas('penugasan.petugas.user', function ($ptg) use ($q) {
+                        $ptg->where('name', 'like', "%{$q}%");
+                    })
+                    ->orWhereHas('details', function ($d) use ($q) {
+                        $d->where('nama_layanan', 'like', "%{$q}%");
                     });
             });
         }
@@ -82,6 +92,10 @@ class BookingController extends Controller
     {
         $booking = Booking::findOrFail($id);
 
+        if (in_array($booking->status, ['completed', 'cancelled', 'rejected'], true)) {
+            return redirect()->back()->with('error', 'Penawaran harga tidak dapat diubah untuk pesanan yang sudah selesai atau dibatalkan.');
+        }
+
         $request->validate([
             'quotes' => 'required|array',
             'quotes.*.detail_id' => 'required|exists:detail_booking,id',
@@ -90,6 +104,7 @@ class BookingController extends Controller
         ]);
 
         return DB::transaction(function () use ($request, $booking) {
+            $oldStatus = $booking->status;
             $totalHarga = 0;
 
             foreach ($booking->details as $detail) {
@@ -116,7 +131,7 @@ class BookingController extends Controller
             BookingStatusLog::create([
                 'booking_id' => $booking->id,
                 'user_id' => Auth::id(),
-                'status_sebelumnya' => 'pending',
+                'status_sebelumnya' => $oldStatus,
                 'status_terbaru' => 'waiting_quote_approval',
                 'keterangan' => 'Admin menetapkan estimasi penawaran total Rp ' . number_format($totalHarga, 0, ',', '.') . ' (Menunggu persetujuan pelanggan)',
             ]);
@@ -148,6 +163,8 @@ class BookingController extends Controller
                     'catatan' => $request->catatan ?? 'Pembayaran diverifikasi lunas oleh admin.',
                 ]);
 
+                $oldStatus = $booking->status;
+
                 // Jika booking belum ditugaskan, set ke confirmed
                 if (in_array($booking->status, ['pending', 'waiting_quote_approval'])) {
                     $booking->update(['status' => 'confirmed']);
@@ -156,7 +173,7 @@ class BookingController extends Controller
                 BookingStatusLog::create([
                     'booking_id' => $booking->id,
                     'user_id' => Auth::id(),
-                    'status_sebelumnya' => $booking->status,
+                    'status_sebelumnya' => $oldStatus,
                     'status_terbaru' => $booking->status,
                     'keterangan' => 'Pembayaran sebesar Rp ' . number_format($pembayaran->jumlah_bayar, 0, ',', '.') . ' diverifikasi LUNAS',
                 ]);
@@ -186,6 +203,10 @@ class BookingController extends Controller
     public function assignPetugas(Request $request, $id)
     {
         $booking = Booking::findOrFail($id);
+
+        if (in_array($booking->status, ['completed', 'cancelled', 'rejected'], true)) {
+            return redirect()->back()->with('error', 'Teknisi tidak dapat ditugaskan pada pesanan yang sudah selesai atau dibatalkan.');
+        }
 
         $request->validate([
             'petugas_id' => 'required|exists:petugas,id',

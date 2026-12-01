@@ -22,12 +22,20 @@ class BookingController extends Controller
     {
         $user = Auth::user();
         $tab = $request->query('tab', 'all');
+        $statusFilter = $request->query('status', 'all');
+        $search = trim((string) $request->query('q', ''));
 
         $query = Booking::where('user_id', $user->id)
             ->with(['details.layanan', 'penugasan.petugas.user', 'pembayaran', 'ulasan'])
             ->latest();
 
-        if ($tab === 'active') {
+        if ($statusFilter !== 'all' && !empty($statusFilter)) {
+            if ($statusFilter === 'cancelled') {
+                $query->whereIn('status', ['rejected', 'cancelled']);
+            } else {
+                $query->where('status', $statusFilter);
+            }
+        } elseif ($tab === 'active') {
             $query->whereIn('status', ['pending', 'waiting_quote_approval', 'confirmed', 'assigned', 'in_progress']);
         } elseif ($tab === 'completed') {
             $query->where('status', 'completed');
@@ -35,9 +43,21 @@ class BookingController extends Controller
             $query->whereIn('status', ['rejected', 'cancelled']);
         }
 
+        if ($search !== '') {
+            $query->where(function ($sub) use ($search) {
+                $sub->where('kode_booking', 'like', "%{$search}%")
+                    ->orWhereHas('details', function ($d) use ($search) {
+                        $d->where('nama_layanan', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('penugasan.petugas.user', function ($ptg) use ($search) {
+                        $ptg->where('name', 'like', "%{$search}%");
+                    });
+            });
+        }
+
         $bookings = $query->paginate(8)->withQueryString();
 
-        return view('customer.booking.index', compact('bookings', 'tab'));
+        return view('customer.booking.index', compact('bookings', 'tab', 'statusFilter', 'search'));
     }
 
     public function create(Request $request)
@@ -125,7 +145,7 @@ class BookingController extends Controller
             $serviceItems = [];
 
             foreach ($request->services as $itemData) {
-                $layanan = Layanan::findOrFail($itemData['id']);
+                $layanan = Layanan::where('status', true)->findOrFail($itemData['id']);
                 $qty = (int) $itemData['qty'];
                 $catatanItem = $itemData['catatan'] ?? null;
 
@@ -351,12 +371,13 @@ class BookingController extends Controller
             ->whereIn('status', ['pending', 'waiting_quote_approval'])
             ->firstOrFail();
 
+        $oldStatus = $booking->status;
         $booking->update(['status' => 'cancelled']);
 
         BookingStatusLog::create([
             'booking_id' => $booking->id,
             'user_id' => $user->id,
-            'status_sebelumnya' => $booking->status,
+            'status_sebelumnya' => $oldStatus,
             'status_terbaru' => 'cancelled',
             'keterangan' => 'Pelanggan membatalkan pesanan.',
         ]);

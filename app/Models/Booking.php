@@ -36,6 +36,22 @@ class Booking extends Model
         'total_harga' => 'decimal:2',
     ];
 
+    public const STATUS_LABELS = [
+        'pending' => 'Pending',
+        'waiting_quote_approval' => 'Menunggu Persetujuan Harga',
+        'confirmed' => 'Dikonfirmasi',
+        'assigned' => 'Teknisi Ditugaskan',
+        'in_progress' => 'Dalam Pengerjaan',
+        'completed' => 'Selesai',
+        'rejected' => 'Ditolak',
+        'cancelled' => 'Dibatalkan',
+    ];
+
+    public function statusLabel(): string
+    {
+        return self::STATUS_LABELS[$this->status] ?? ucfirst(str_replace('_', ' ', $this->status));
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
